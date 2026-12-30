@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="noir" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Maison de Minuit — New Year 2027 Signature Edition</title>
+
+  <!--
+    ==========================================================================
+    MAISON DE MINUIT — NEW YEAR 2027 FLAGSHIP EDITION (HAUTE PYROTECHNICS)
+    ==========================================================================
+    • Edisi paling premium (Shanaya Ashbourne → Ziggi Zagga Family) lengkap dalam 1 file mandiri.
+    • Cukup edit objek `CONFIG` di dalam tag <script> untuk menyesuaikan:
+        - Nama pengirim/penerima, judul hero, & tanggal countdown
+        - Daftar 6 foto (foto1.jpg – foto6.jpg) & caption editorial
+        - Pesan rahasia pada kartu gosok gold-foil
+        - Isi surat utama
+    • Audio: otomatis memutar `lagu.mp3` bila tersedia satu folder dengan file
+      ini, atau otomatis beralih ke Velvet Music-Box / Warm Pad Synth bawaan +
+      SFX kembang api open-air reverb (tanpa file eksternal wajib).
+    • Tema: klik tombol Noir ↔ Ivory di sudut kanan atas untuk berganti suasana
+      sekaligus mengubah palet kembang api secara otomatis.
+    ==========================================================================
+  -->
+
+  <!-- Editorial & Haute-Horlogerie Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r128 untuk objek 3D Celestial Armillary (dilengkapi fallback Canvas 2D) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <style>
+    /* ======================================================================
+       DESIGN TOKENS — DUAL THEME (NOIR SALON ↔ IVORY ATELIER)
+       ====================================================================== */
+    :root,
+    html[data-theme='noir'] {
+      --bg-base: #070605;
+      --bg-elevated: rgba(18, 16, 13, 0.74);
+      --bg-pill: rgba(20, 18, 15, 0.68);
+      --bg-gate-panel: linear-gradient(160deg, #12100d 0%, #070605 55%, #15110c 100%);
+      --bg-folio: linear-gradient(165deg, rgba(22, 19, 15, 0.88) 0%, rgba(12, 10, 8, 0.94) 100%);
+      --ink-primary: #F6F1E7;
+      --ink-soft: #CBBFA9;
+      --ink-muted: #8C8170;
+      --gold: #DFC286;
+      --gold-soft: rgba(223, 194, 134, 0.24);
+      --gold-hairline: rgba(223, 194, 134, 0.34);
+      --border-subtle: rgba(246, 241, 231, 0.12);
+      --shadow-luxury: 0 30px 80px -30px rgba(0, 0, 0, 0.85);
+      --ambient-a: radial-gradient(ellipse 68% 48% at 50% 10%, rgba(223, 194, 134, 0.13) 0%, rgba(7, 6, 5, 0) 70%);
+      --ambient-b: radial-gradient(ellipse 55% 42% at 80% 75%, rgba(138, 104, 52, 0.08) 0%, rgba(7, 6, 5, 0) 72%);
+      --vinyl-base: radial-gradient(circle at 50% 50%, #1d1a16 0%, #090807 62%, #141210 100%);
+      --grain-blend: screen;
+      --grain-opacity: 0.032;
+    }
+
+    html[data-theme='ivory'] {
+      --bg-base: #F6F2EA;
+      --bg-elevated: rgba(252, 249, 243, 0.82);
+      --bg-pill: rgba(250, 246, 238, 0.78);
+      --bg-gate-panel: linear-gradient(160deg, #FBF8F2 0%, #F1EBE0 58%, #EAE1D0 100%);
+      --bg-folio: linear-gradient(165deg, rgba(255, 253, 248, 0.94) 0%, rgba(244, 238, 226, 0.96) 100%);
+      --ink-primary: #1F1B16;
+      --ink-soft: #4F463B;
+      --ink-muted: #7F7466;
+      --gold: #9E772E;
+      --gold-soft: rgba(158, 119, 46, 0.2);
+      --gold-hairline: rgba(158, 119, 46, 0.36);
+      --border-subtle: rgba(31, 27, 22, 0.12);
+      --shadow-luxury: 0 30px 80px -32px rgba(72, 54, 28, 0.2);
+      --ambient-a: radial-gradient(ellipse 68% 48% at 50% 10%, rgba(212, 178, 112, 0.22) 0%, rgba(246, 242, 234, 0) 70%);
+      --ambient-b: radial-gradient(ellipse 55% 42% at 20% 75%, rgba(168, 134, 72, 0.14) 0%, rgba(246, 242, 234, 0) 72%);
+      --vinyl-base: radial-gradient(circle at 50% 50%, #2c2721 0%, #15120f 65%, #231e19 100%);
+      --grain-blend: multiply;
+      --grain-opacity: 0.036;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: clip;
+      transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.55s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: var(--gold-soft);
+      color: var(--ink-primary);
+    }
+
+    button,
+    a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Utility kelas warna berbasis token tema */
+    .text-ink { color: var(--ink-primary); }
+    .text-ink-soft { color: var(--ink-soft); }
+    .text-ink-muted { color: var(--ink-muted); }
+    .text-gold { color: var(--gold); }
+    .border-gold-hairline { border-color: var(--gold-hairline); }
+
+    /* Background atmosferik halus */
+    .atelier-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: var(--ambient-a), var(--ambient-b);
+      transition: opacity 0.75s ease;
+    }
+
+    /* Grain film tipis via inline SVG (tanpa base64) */
+    .grain-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 55;
+      opacity: var(--grain-opacity);
+      mix-blend-mode: var(--grain-blend);
+    }
+
+    /* Kontainer 3D halus untuk micro-shake saat salvo puncak */
+    #three-container {
+      will-change: transform;
+    }
+
+    /* Permukaan kaca atelier */
+    .atelier-glass {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-luxury);
+      transition: background 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    .atelier-folio {
+      background: var(--bg-folio);
+      border: 1px solid var(--gold-hairline);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-luxury);
+      transition: background 0.6s ease, border-color 0.6s ease;
+    }
+
+    .atelier-pill {
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .atelier-pill:hover {
+      border-color: var(--gold-hairline);
+    }
+
+    /* ======================================================================
+       VAULT GATE — PINTU HOROLOGI GANDA & SEGEL PROGRESS RING
+       ====================================================================== */
+    .vault-gate {
+      transition: visibility 1.25s;
+    }
+
+    .vault-gate.is-opening {
+      pointer-events: none;
+    }
+
+    .vault-gate.is-gone {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .vault-door {
+      background: var(--bg-gate-panel);
+      transition: transform 1.25s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+    }
+
+    .vault-door-left {
+      border-right: 1px solid var(--gold-hairline);
+    }
+
+    .vault-door-right {
+      border-left: 1px solid var(--gold-hairline);
+    }
+
+    .vault-gate.is-opening .vault-door-left {
+      transform: translateX(-102%);
+    }
+
+    .vault-gate.is-opening .vault-door-right {
+      transform: translateX(102%);
+    }
+
+    .vault-center-ui {
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .vault-gate.is-opening .vault-center-ui {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+
+    @keyframes seamBreath {
+      0%, 100% { opacity: 0.38; }
+      50% { opacity: 0.92; }
+    }
+
+    .vault-seam-glow {
+      animation: seamBreath 3.2s ease-in-out infinite;
+      transition: opacity 0.4s ease;
+    }
+
+    .vault-gate.is-opening .vault-seam-glow {
+      opacity: 0;
+      animation: none;
+    }
+
+    .seal-trigger {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease;
+      box-shadow: 0 0 0 1px var(--gold-hairline),
+                  0 20px 50px -15px rgba(223, 194, 134, 0.35);
+    }
+
+    .seal-trigger:hover {
+      transform: scale(1.045);
+    }
+
+    .seal-trigger:active,
+    .seal-trigger.is-holding {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 1px var(--gold),
+                  0 0 36px rgba(223, 194, 134, 0.48);
+    }
+
+    /* ======================================================================
+       SCROLL CUE, REVEAL, & PYRO PRESET BUTTONS
+       ====================================================================== */
+    @keyframes scrollLine {
+      0%, 100% {
+        opacity: 0.32;
+        transform: scaleY(0.7);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scaleY(1);
+      }
+    }
+
+    .scroll-cue-line {
+      transform-origin: top center;
+      animation: scrollLine 2.6s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 120ms; }
+    .reveal-delay-2 { transition-delay: 240ms; }
+
+    /* Tombol preset koreografi kembang api mewah */
+    .pyro-preset-btn {
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    }
+
+    .pyro-preset-btn:hover {
+      border-color: var(--gold);
+      color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .pyro-preset-btn.is-firing {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: #0B0A08;
+    }
+
+    /* ======================================================================
+       TURNTABLE PIRINGAN HITAM & EQUALIZER
+       ====================================================================== */
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        var(--vinyl-base);
+      animation: vinylSpin 11s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.is-spinning {
+      animation-play-state: running;
+    }
+
+    .tonearm {
+      transform-origin: 85% 15%;
+      transform: rotate(-22deg);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tonearm.is-playing {
+      transform: rotate(2deg);
+    }
+
+    @keyframes barPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+
+    .eq-bar {
+      transform-origin: bottom center;
+      animation: barPulse 1.15s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+
+    .eq-bars.is-active .eq-bar {
+      animation-play-state: running;
+    }
+
+    .eq-bars .eq-bar:nth-child(2) { animation-delay: 0.16s; }
+    .eq-bars .eq-bar:nth-child(3) { animation-delay: 0.32s; }
+    .eq-bars .eq-bar:nth-child(4) { animation-delay: 0.48s; }
+    .eq-bars .eq-bar:nth-child(5) { animation-delay: 0.22s; }
+
+    /* ======================================================================
+       3D GALLERY DECK STACK
+       ====================================================================== */
+    .deck-stage {
+      perspective: 1200px;
+      touch-action: pan-y;
+    }
+
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--gold-hairline);
+      background-color: #161411;
+      box-shadow: var(--shadow-luxury);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.55s ease,
+                  box-shadow 0.55s ease;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    .deck-card img {
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    /* ======================================================================
+       SCRATCH CARD GOLD-FOIL
+       ====================================================================== */
+    #scratch-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.85s ease;
+    }
+
+    #scratch-canvas.is-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ======================================================================
+       SURAT FOLIO BARIS DEMI BARIS
+       ====================================================================== */
+    .folio-line {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .folio-line.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox museum */
+    .lightbox-overlay {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.45s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal,
+      .folio-line {
+        opacity: 1;
+        transform: none;
+      }
+      .vinyl-disc,
+      .scroll-cue-line,
+      .vault-seam-glow {
+        animation: none;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-hairline);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="overflow-hidden antialiased">
+
+  <!-- Musik latar opsional: letakkan lagu.mp3 satu folder dengan index.html -->
+  <audio id="bg-audio" src="lagu.mp3" preload="auto" loop></audio>
+
+  <!-- Lapisan atmosfer tema -->
+  <div class="atelier-backdrop" aria-hidden="true"></div>
+
+  <!-- Lapisan WebGL 3D Armillary Sphere (fallback aman ke Canvas 2D) -->
+  <div id="three-container" class="fixed inset-0 z-[1] pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Kanvas 2D: Haute Pyrotechnics, Lampion Kertas, & Percikan Emas -->
+  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full z-[2] pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- Lapisan film grain halus -->
+  <svg class="grain-layer" aria-hidden="true">
+    <filter id="atelier-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#atelier-grain)" />
+  </svg>
+
+  <!-- Notifikasi toast mewah (pengganti alert()) -->
+  <div
+    id="soft-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[140] max-w-[90vw] px-5 py-3 rounded-full atelier-pill shadow-[0_18px_45px_rgba(0,0,0,0.35)] text-[11px] tracking-[0.08em] text-ink text-center opacity-0 translate-y-4 pointer-events-none transition-all duration-400"
+  ></div>
+
+  <!-- ======================================================================
+       OPENING GATE: PINTU HOROLOGI GANDA (HOLD ATAU TAP SEGEL Z)
+       ====================================================================== -->
+  <section
+    id="vault-gate"
+    aria-label="Pembuka edisi New Year 2027"
+    class="vault-gate fixed inset-0 z-[100] flex overflow-hidden select-none"
+  >
+    <!-- Pintu Kiri -->
+    <div class="vault-door vault-door-left w-1/2 h-full relative">
+      <div class="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[var(--gold-soft)] to-transparent pointer-events-none"></div>
+    </div>
+
+    <!-- Pintu Kanan -->
+    <div class="vault-door vault-door-right w-1/2 h-full relative">
+      <div class="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-[var(--gold-soft)] to-transparent pointer-events-none"></div>
+    </div>
+
+    <!-- Celah sinar emas di tengah kedua pintu -->
+    <div
+      class="vault-seam-glow pointer-events-none fixed top-0 bottom-0 left-1/2 -translate-x-1/2 w-[3px] bg-gradient-to-b from-transparent via-[var(--gold)] to-transparent z-10"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Antarmuka tengah segel horologi -->
+    <div
+      class="vault-center-ui fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center text-center px-6 w-full max-w-md"
+    >
+      <p class="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.38em] text-gold mb-3">
+        Maison de Minuit · 2027
+      </p>
+      <p class="font-serif italic text-2xl sm:text-3xl text-ink mb-9">
+        A private keepsake for <span id="gate-recipient">Ziggi Zagga Family</span>
+      </p>
+
+      <!-- Tombol segel monogram dengan cincin progres SVG -->
+      <button
+        id="seal-btn"
+        type="button"
+        aria-label="Tekan atau tahan segel untuk membuka halaman"
+        class="seal-trigger relative w-28 h-28 sm:w-32 sm:h-32 rounded-full flex items-center justify-center bg-[var(--bg-base)]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]"
+      >
+        <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" stroke="var(--border-subtle)" stroke-width="1.2" fill="none" />
+          <circle
+            id="seal-progress-ring"
+            cx="60"
+            cy="60"
+            r="54"
+            stroke="var(--gold)"
+            stroke-width="2"
+            stroke-linecap="round"
+            fill="none"
+            stroke-dasharray="339.292"
+            stroke-dashoffset="339.292"
+          />
+        </svg>
+        <span id="gate-monogram" class="font-display text-4xl sm:text-5xl text-gold leading-none">Z</span>
+      </button>
+
+      <p id="seal-hint" class="mt-7 font-display text-[10px] uppercase tracking-[0.3em] text-ink-soft">
+        Tap or Hold Seal to Enter
+      </p>
+      <p class="mt-2 text-[11px] font-light text-ink-muted">
+        Sound &amp; pyrotechnics will begin gently
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       NAVIGASI ATAS MINIMALIS + PROGRES SCROLL + DUAL-THEME SWITCHER
+       ====================================================================== -->
+  <header
+    id="top-nav"
+    class="fixed top-0 inset-x-0 z-50 opacity-0 -translate-y-2 pointer-events-none transition-all duration-900"
+  >
+    <div class="w-full h-[1.5px] bg-[var(--border-subtle)]">
+      <div id="scroll-progress" class="h-full w-0 bg-[var(--gold)] transition-[width] duration-75"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 pt-[calc(0.75rem+env(safe-area-inset-top))] sm:pt-4 pb-2 flex items-center justify-between gap-2">
+      <!-- Identitas edisi -->
+      <a
+        href="#hero"
+        class="pointer-events-auto inline-flex items-center gap-2.5 sm:gap-3 font-display text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-ink hover:text-gold transition-colors"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--gold)] shrink-0"></span>
+        <span id="nav-brand">2027 · New Year</span>
+      </a>
+
+      <!-- Panel kontrol kanan -->
+      <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+        <!-- Pemicu cepat Salvo kembang api mewah -->
+        <button
+          id="nav-salvo-btn"
+          type="button"
+          aria-label="Luncurkan salvo kembang api"
+          class="atelier-pill inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-[10px] uppercase tracking-[0.18em] text-gold hover:bg-[var(--gold)] hover:text-[#0B0A08] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--gold)]"
+        >
+          <span aria-hidden="true">✦</span>
+          <span class="hidden sm:inline">Salvo</span>
+        </button>
+
+        <!-- Switcher Tema: Noir Salon ↔ Ivory Atelier -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Ganti tema Noir atau Ivory"
+          class="atelier-pill inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-[10px] uppercase tracking-[0.18em] text-ink focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--gold)]"
+        >
+          <span id="theme-dot" class="w-2.5 h-2.5 rounded-full border border-[var(--gold)] bg-[#F6F2EA]"></span>
+          <span id="theme-label">Ivory</span>
+        </button>
+
+        <!-- Tombol Audio & SFX -->
+        <button
+          id="nav-audio-btn"
+          type="button"
+          aria-label="Putar atau jeda audio"
+          class="atelier-pill inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-[10px] uppercase tracking-[0.18em] text-ink focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--gold)]"
+        >
+          <span id="nav-audio-label" class="hidden sm:inline">Play</span>
+          <svg id="nav-icon-play" class="w-3 h-3 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6,4 20,12 6,20" />
+          </svg>
+          <svg id="nav-icon-pause" class="w-3 h-3 text-gold hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       KONTEN UTAMA FLAGSHIP
+       ====================================================================== -->
+  <main id="atelier-main" class="relative z-10 opacity-0 pointer-events-none transition-opacity duration-1000">
+
+    <!-- ------------------------------------------------------------------
+         HERO: MONUMENTAL DISPLAY, LIVE COUNTDOWN, & GRAND SHOW CONTROLS
+         ------------------------------------------------------------------ -->
+    <section
+      id="hero"
+      class="min-h-[100svh] flex flex-col items-center justify-between px-5 sm:px-10 pt-24 pb-10 sm:pt-28 sm:pb-12 text-center"
+    >
+      <div class="w-full max-w-4xl mx-auto">
+        <p id="hero-eyebrow" class="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.38em] text-gold">
+          New Year 2027 · Signature Edition
+        </p>
+      </div>
+
+      <div class="w-full max-w-4xl mx-auto my-auto py-8 sm:py-12">
+        <h1 class="font-serif font-light text-[clamp(2.85rem,11vw,6.8rem)] leading-[0.94] tracking-[-0.02em] text-ink">
+          <span id="hero-top" class="italic block">Happy New Year</span>
+          <span id="hero-bottom" class="font-display font-normal text-gold tracking-[0.04em] block mt-1 text-[clamp(2.7rem,10.5vw,6.2rem)]">2027.</span>
+        </h1>
+
+        <p id="hero-subtitle" class="mt-6 max-w-xl mx-auto text-xs sm:text-[15px] font-light leading-relaxed text-ink-soft">
+          Malam ambang tahun yang Shanay sulap untuk Ziggi Zagga Fams, dengan langit yang mekar oleh kembang api.. musik yang mengalun pelan.. dan lampion-lampion yang membawa harapan menuju tahun yang baru.
+        </p>
+
+        <!-- Live Countdown Pill -->
+        <div class="mt-8 sm:mt-10 flex justify-center">
+          <div id="countdown-pill" class="atelier-glass inline-flex items-center gap-4 sm:gap-7 px-6 sm:px-8 py-4 rounded-2xl">
+            <div class="flex flex-col items-center min-w-[38px]">
+              <span id="cd-days" class="font-display text-lg sm:text-2xl text-ink leading-none tabular-nums">00</span>
+              <span class="mt-1.5 text-[8.5px] uppercase tracking-[0.22em] text-ink-muted">Days</span>
+            </div>
+            <span class="h-6 w-px bg-[var(--border-subtle)]" aria-hidden="true"></span>
+            <div class="flex flex-col items-center min-w-[38px]">
+              <span id="cd-hours" class="font-display text-lg sm:text-2xl text-ink leading-none tabular-nums">00</span>
+              <span class="mt-1.5 text-[8.5px] uppercase tracking-[0.22em] text-ink-muted">Hrs</span>
+            </div>
+            <span class="h-6 w-px bg-[var(--border-subtle)]" aria-hidden="true"></span>
+            <div class="flex flex-col items-center min-w-[38px]">
+              <span id="cd-mins" class="font-display text-lg sm:text-2xl text-ink leading-none tabular-nums">00</span>
+              <span class="mt-1.5 text-[8.5px] uppercase tracking-[0.22em] text-ink-muted">Min</span>
+            </div>
+            <span class="h-6 w-px bg-[var(--border-subtle)]" aria-hidden="true"></span>
+            <div class="flex flex-col items-center min-w-[38px]">
+              <span id="cd-secs" class="font-display text-lg sm:text-2xl text-gold leading-none tabular-nums">00</span>
+              <span class="mt-1.5 text-[8.5px] uppercase tracking-[0.22em] text-ink-muted">Sec</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kontrol Koreografi Kembang Api Hero -->
+        <div class="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <button
+            id="hero-salvo-btn"
+            type="button"
+            class="inline-flex items-center gap-2.5 px-6 py-3 min-h-[42px] rounded-full bg-[var(--gold)] hover:opacity-90 text-[#0B0A08] font-display text-[10.5px] font-medium uppercase tracking-[0.22em] shadow-[0_14px_34px_-12px_rgba(223,194,134,0.45)] transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink-primary)]"
+          >
+            <span>Grand Show</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+
+          <button
+            id="hero-auto-btn"
+            type="button"
+            aria-pressed="true"
+            class="atelier-pill inline-flex items-center gap-2 px-4 py-3 min-h-[42px] rounded-full text-[10px] uppercase tracking-[0.2em] text-ink focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--gold)]"
+          >
+            <span id="hero-auto-dot" class="w-1.5 h-1.5 rounded-full bg-[var(--gold)]"></span>
+            <span id="hero-auto-label">Auto Show</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Petunjuk scroll & gestur 3D -->
+      <div class="flex flex-col items-center gap-3">
+        <span class="text-[9px] uppercase tracking-[0.32em] text-ink-muted">
+          Tap the sky anywhere · Move to drift the rings
+        </span>
+        <div class="w-px h-10 bg-gradient-to-b from-[var(--gold)] to-transparent scroll-cue-line"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CHAPTER I: SOUND SALON — PIRINGAN HITAM & SYNTH BAWAAN
+         ------------------------------------------------------------------ -->
+    <section id="sound" class="py-24 sm:py-32 px-5 sm:px-10">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal text-center mb-12">
+          <p class="font-display text-[10px] uppercase tracking-[0.34em] text-gold mb-3">
+            Chapter I · Sound Salon
+          </p>
+          <h2 class="font-serif italic text-[2.25rem] sm:text-5xl text-ink leading-tight">
+            Atmosphere &amp; Melody
+          </h2>
+        </div>
+
+        <div class="reveal reveal-delay-1 atelier-glass rounded-3xl p-6 sm:p-10 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+          <!-- Vinyl Turntable Visual -->
+          <div class="md:col-span-5 flex items-center justify-center">
+            <div class="relative w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center">
+              <!-- Ring piringan berputar -->
+              <div id="vinyl-disc" class="vinyl-disc w-full h-full rounded-full border border-[var(--gold-hairline)] shadow-[0_24px_60px_rgba(0,0,0,0.45)] flex items-center justify-center relative">
+                <!-- Kilap cahaya miring halus pada vinyl -->
+                <div class="pointer-events-none absolute inset-0 rounded-full bg-[conic-gradient(from_45deg,transparent_0deg,rgba(255,255,255,0.08)_35deg,transparent_75deg,transparent_180deg,rgba(255,255,255,0.06)_215deg,transparent_255deg)]"></div>
+                <!-- Label tengah emas -->
+                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#F0D9A3] via-[#C9A45A] to-[#8C6A2E] border border-white/30 flex flex-col items-center justify-center text-[#1A150D] shadow-inner">
+                  <span class="font-display text-sm font-semibold leading-none">2027</span>
+                  <span class="w-2.5 h-2.5 mt-1.5 rounded-full bg-[#0D0B09] border border-white/30"></span>
+                </div>
+              </div>
+
+              <!-- Tonearm elegan -->
+              <svg id="tonearm" class="tonearm absolute -top-2 -right-3 w-24 h-36 pointer-events-none drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)]" viewBox="0 0 100 150" fill="none" aria-hidden="true">
+                <circle cx="84" cy="22" r="10" fill="#2A241C" stroke="#DFC286" stroke-width="1.5" />
+                <circle cx="84" cy="22" r="3.5" fill="#DFC286" />
+                <path d="M84 22 L70 96 L52 118" stroke="#DFC286" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="44" y="114" width="12" height="18" rx="2" transform="rotate(38 50 123)" fill="#1E1A15" stroke="#DFC286" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Detail & Kontrol Track -->
+          <div class="md:col-span-7 text-center md:text-left space-y-6">
+            <div>
+              <p class="font-display text-[10px] uppercase tracking-[0.28em] text-gold mb-2">
+                Now Playing
+              </p>
+              <h3 id="track-title" class="font-serif italic text-3xl sm:text-4xl text-ink leading-tight">
+                honeybee
+              </h3>
+              <p id="track-artist" class="mt-2 text-xs sm:text-sm font-light text-ink-soft">
+                Olivia Rodrigo · Or add lagu.mp3
+              </p>
+            </div>
+
+            <!-- Equalizer mini bars -->
+            <div id="eq-bars" class="eq-bars flex items-end justify-center md:justify-start gap-1.5 h-7" aria-hidden="true">
+              <span class="eq-bar w-1 h-full rounded-full bg-[var(--gold)]"></span>
+              <span class="eq-bar w-1 h-5 rounded-full bg-[var(--gold)]"></span>
+              <span class="eq-bar w-1 h-7 rounded-full bg-[var(--gold)]"></span>
+              <span class="eq-bar w-1 h-4 rounded-full bg-[var(--gold)]"></span>
+              <span class="eq-bar w-1 h-6 rounded-full bg-[var(--gold)]"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <button
+                id="turntable-play-btn"
+                type="button"
+                class="inline-flex items-center gap-2.5 px-6 py-3 min-h-[42px] rounded-full bg-[var(--gold)] hover:opacity-90 text-[#0B0A08] font-display text-[10.5px] font-medium uppercase tracking-[0.22em] transition-opacity focus:outline-none"
+              >
+                <span id="turntable-play-label">Play Vinyl</span>
+              </button>
+
+              <!-- Switcher Mode Synth Bawaan -->
+              <div class="inline-flex items-center p-1 rounded-full atelier-pill">
+                <button
+                  type="button"
+                  data-synth-mode="musicbox"
+                  class="synth-mode-btn px-3.5 py-1.5 rounded-full text-[9.5px] uppercase tracking-[0.18em] bg-[var(--gold)] text-[#0B0A08] transition-colors"
+                >
+                  Music Box
+                </button>
+                <button
+                  type="button"
+                  data-synth-mode="pad"
+                  class="synth-mode-btn px-3.5 py-1.5 rounded-full text-[9.5px] uppercase tracking-[0.18em] text-ink-soft hover:text-ink transition-colors"
+                >
+                  Warm Pad
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CHAPTER II: 3D GALLERY DECK (6 FOTO SWIPEABLE + LIGHTBOX)
+         ------------------------------------------------------------------ -->
+    <section id="gallery" class="py-24 sm:py-32 px-5 sm:px-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="reveal mb-12 sm:mb-16">
+          <p class="font-display text-[10px] uppercase tracking-[0.34em] text-gold mb-3">
+            Chapter II · Keepsake Archive
+          </p>
+          <h2 class="font-serif italic text-[2.25rem] sm:text-5xl text-ink leading-tight">
+            The Personnel Files.
+          </h2>
+          <p class="mt-3 text-xs sm:text-sm font-light text-ink-soft">
+            Geser tumpukan foto ke samping atau ketuk bingkai paling depan untuk memperbesar.
+          </p>
+        </div>
+
+        <!-- Tumpukan Kartu 3D Interaktif -->
+        <div class="reveal reveal-delay-1 relative mx-auto w-[78vw] max-w-[330px] sm:max-w-[360px] aspect-[3/4]">
+          <div id="gallery-deck" class="deck-stage relative w-full h-full"></div>
+        </div>
+
+        <!-- Caption & Kontrol Deck -->
+        <div class="reveal reveal-delay-2 mt-10 flex flex-col items-center gap-5">
+          <div>
+            <p id="deck-counter" class="font-display text-[10px] uppercase tracking-[0.3em] text-gold mb-1.5">
+              01 / 06
+            </p>
+            <p id="deck-caption" class="font-serif italic text-xl sm:text-2xl text-ink min-h-[34px]">
+              Quiet light before a new year begins.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <button
+              id="deck-prev-btn"
+              type="button"
+              aria-label="Foto sebelumnya"
+              class="atelier-pill w-11 h-11 rounded-full flex items-center justify-center text-ink hover:text-gold focus:outline-none"
+            >
+              ←
+            </button>
+            <div id="deck-dots" class="flex items-center gap-2" aria-hidden="true"></div>
+            <button
+              id="deck-next-btn"
+              type="button"
+              aria-label="Foto berikutnya"
+              class="atelier-pill w-11 h-11 rounded-full flex items-center justify-center text-ink hover:text-gold focus:outline-none"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CHAPTER III: KARTU GOSOK GOLD-FOIL (SECRET ENGRAVED NOTE)
+         ------------------------------------------------------------------ -->
+    <section id="secret" class="py-24 sm:py-32 px-5 sm:px-10">
+      <div class="max-w-xl mx-auto text-center">
+        <div class="reveal mb-10">
+          <p class="font-display text-[10px] uppercase tracking-[0.34em] text-gold mb-3">
+            Chapter III · Sealed Gold Leaf
+          </p>
+          <h2 class="font-serif italic text-[2.25rem] sm:text-5xl text-ink leading-tight">
+            Gilted Whispers.
+          </h2>
+          <p class="mt-3 text-xs sm:text-sm font-light text-ink-soft">
+            Gosok lapisan emas di bawah menggunakan jari atau kursor untuk membuka pesan tersembunyi.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-1 relative w-full min-h-[250px] aspect-[4/3] sm:aspect-[16/9] rounded-2xl overflow-hidden atelier-folio shadow-[0_30px_80px_-28px_rgba(0,0,0,0.5)]">
+          <!-- Pesan tersembunyi di balik foil -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-5 sm:p-9 text-center">
+            <span class="font-display text-[9px] uppercase tracking-[0.32em] text-gold mb-3 sm:mb-4">
+              Engraved Edition
+            </span>
+            <p id="secret-note-text" class="font-serif italic text-[17px] sm:text-xl leading-relaxed text-ink max-w-md">
+              “Wishing you 12 months of success, 52 weeks of laughter, 365 days of fun, 8760 hours of joy, 525600 minutes of good luck, and 31536000 seconds of happiness.”
+            </p>
+            <p id="secret-note-sub" class="mt-4 font-display text-[10px] uppercase tracking-[0.26em] text-gold">
+              — Engraved by Shanaya.
+            </p>
+          </div>
+
+          <!-- Lapisan Kanvas Gold Foil yang bisa digosok -->
+          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+        </div>
+
+        <div class="mt-6 flex items-center justify-center gap-6">
+          <button
+            id="scratch-reveal-btn"
+            type="button"
+            class="text-[10px] uppercase tracking-[0.24em] text-ink-soft hover:text-gold border-b border-transparent hover:border-[var(--gold)] py-1 transition-colors focus:outline-none"
+          >
+            Reveal Instantly
+          </button>
+          <span class="w-1 h-1 rounded-full bg-[var(--gold-hairline)]" aria-hidden="true"></span>
+          <button
+            id="scratch-reset-btn"
+            type="button"
+            class="text-[10px] uppercase tracking-[0.24em] text-ink-muted hover:text-ink py-1 transition-colors focus:outline-none"
+          >
+            Reset Foil
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CHAPTER IV: SURAT FOLIO (ANIMASI BARIS DEMI BARIS + COPY)
+         ------------------------------------------------------------------ -->
+    <section id="letter" class="py-24 sm:py-32 px-5 sm:px-10">
+      <div class="max-w-2xl mx-auto">
+        <div class="reveal text-center mb-12">
+          <p class="font-display text-[10px] uppercase tracking-[0.34em] text-gold mb-3">
+            Chapter IV · Private Folio
+          </p>
+          <h2 class="font-serif italic text-[2.25rem] sm:text-5xl text-ink leading-tight">
+            Words for 2027
+          </h2>
+        </div>
+
+        <article class="reveal reveal-delay-1 atelier-folio rounded-3xl p-7 sm:p-12 md:p-14 relative">
+          <div class="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-[var(--border-subtle)] font-display text-[10px] uppercase tracking-[0.28em] text-ink-muted">
+            <span id="letter-date">01 January 2027</span>
+            <span class="text-gold">Folio No. 01</span>
+          </div>
+
+          <h3 id="letter-salutation" class="folio-line font-serif italic text-3xl sm:text-4xl text-ink mb-8">
+            Dear Ziggi Zagga Family,
+          </h3>
+
+          <div id="letter-paragraphs" class="space-y-6 text-[14.5px] sm:text-[16px] font-light leading-[1.95] text-ink-soft"></div>
+
+          <div class="folio-line mt-12 pt-8 border-t border-[var(--border-subtle)] flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-display text-[9.5px] uppercase tracking-[0.28em] text-ink-muted mb-1">
+                With warmth
+              </p>
+              <p id="letter-signature" class="font-serif italic text-3xl text-gold leading-none">
+                — Shanaya Ashbourne.
+              </p>
+            </div>
+
+            <button
+              id="copy-letter-btn"
+              type="button"
+              class="atelier-pill inline-flex items-center gap-2 px-4 py-2.5 min-h-[38px] rounded-full text-[10px] uppercase tracking-[0.2em] text-ink hover:text-gold focus:outline-none"
+            >
+              <span>Copy Letter</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------
+         CHAPTER V: PYROTECHNICS & SKY LANTERNS (PRESET + ARSIP HARAPAN)
+         ------------------------------------------------------------------ -->
+    <section id="lanterns" class="pt-24 pb-16 sm:pt-32 sm:pb-24 px-5 sm:px-10">
+      <div class="max-w-2xl mx-auto text-center">
+        <div class="reveal">
+          <p class="font-display text-[10px] uppercase tracking-[0.34em] text-gold mb-3">
+            Chapter V · Pyrotechnics &amp; Lanterns
+          </p>
+          <h2 class="font-serif italic text-[2.35rem] sm:text-5xl text-ink leading-tight">
+            Light Up 2027
+          </h2>
+          <p class="mt-3 text-xs sm:text-sm font-light text-ink-soft max-w-md mx-auto">
+            Pilih koreografi kembang api mewah di bawah atau lepaskan satu lampion harapan ke langit malam tahun baru.
+          </p>
+        </div>
+
+        <!-- Bar Preset Koreografi Kembang Api Premium -->
+        <div class="reveal reveal-delay-1 mt-9 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Pilih gaya kembang api">
+          <button type="button" data-pyro-preset="brocade" class="pyro-preset-btn atelier-pill px-4 py-2.5 min-h-[38px] rounded-full text-[10px] uppercase tracking-[0.18em] text-ink-soft focus:outline-none">
+            Champagne Brocade
+          </button>
+          <button type="button" data-pyro-preset="crossette" class="pyro-preset-btn atelier-pill px-4 py-2.5 min-h-[38px] rounded-full text-[10px] uppercase tracking-[0.18em] text-ink-soft focus:outline-none">
+            Crossette Split
+          </button>
+          <button type="button" data-pyro-preset="saturn" class="pyro-preset-btn atelier-pill px-4 py-2.5 min-h-[38px] rounded-full text-[10px] uppercase tracking-[0.18em] text-ink-soft focus:outline-none">
+            Saturn &amp; Pistil
+          </button>
+          <button type="button" data-pyro-preset="finale" class="pyro-preset-btn atelier-pill px-4 py-2.5 min-h-[38px] rounded-full text-[10px] uppercase tracking-[0.18em] text-gold border-gold-hairline focus:outline-none">
+            Grand Finale ✦
+          </button>
+        </div>
+
+        <form id="lantern-form" class="reveal reveal-delay-1 mt-12 max-w-lg mx-auto space-y-6" novalidate>
+          <div>
+            <label for="lantern-input" class="sr-only">Tulis satu harapan untuk 2027</label>
+            <input
+              id="lantern-input"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+              placeholder="Write a wish for 2027..."
+              class="w-full bg-transparent border-0 border-b border-[var(--gold-hairline)] focus:border-[var(--gold)] focus:outline-none py-3.5 px-2 text-center font-serif italic text-xl sm:text-2xl text-ink placeholder:text-ink-muted/70 transition-colors"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="submit"
+              class="inline-flex items-center gap-2.5 px-6 py-3 min-h-[42px] rounded-full bg-[var(--gold)] hover:opacity-90 text-[#0B0A08] font-display text-[10.5px] font-medium uppercase tracking-[0.22em] transition-opacity focus:outline-none"
+            >
+              <span>Release Lantern</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+
+            <button
+              id="extra-lantern-btn"
+              type="button"
+              class="atelier-pill px-5 py-3 min-h-[42px] rounded-full text-[10px] uppercase tracking-[0.2em] text-ink hover:text-gold focus:outline-none"
+            >
+              +3 Sky Lanterns
+            </button>
+          </div>
+        </form>
+
+        <!-- Arsip lampion tersimpan -->
+        <div id="lantern-archive-wrap" class="hidden mt-12 pt-8 border-t border-[var(--border-subtle)] max-w-lg mx-auto">
+          <div class="flex items-center justify-center gap-4 mb-4">
+            <span class="font-display text-[9.5px] uppercase tracking-[0.28em] text-ink-muted">
+              Released Wishes
+            </span>
+            <button
+              id="clear-lanterns-btn"
+              type="button"
+              class="text-[9.5px] uppercase tracking-[0.2em] text-ink-muted hover:text-gold transition-colors focus:outline-none"
+            >
+              Clear
+            </button>
+          </div>
+          <ul id="lantern-archive-list" class="space-y-2 font-serif italic text-lg text-ink-soft"></ul>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-24 pt-10 border-t border-[var(--border-subtle)] flex flex-col items-center gap-5 text-center">
+          <div class="flex flex-wrap items-center justify-center gap-6">
+            <button
+              id="replay-gate-btn"
+              type="button"
+              class="font-display text-[10px] uppercase tracking-[0.26em] text-ink-soft hover:text-gold transition-colors py-2 focus:outline-none"
+            >
+              Replay Vault Seal
+            </button>
+            <span class="w-1 h-1 rounded-full bg-[var(--gold-hairline)]" aria-hidden="true"></span>
+            <a
+              href="#hero"
+              class="font-display text-[10px] uppercase tracking-[0.26em] text-ink-soft hover:text-gold transition-colors py-2"
+            >
+              Back to Top
+            </a>
+          </div>
+
+          <p class="text-[10px] font-light tracking-[0.16em] uppercase text-ink-muted/80">
+            New Year 2027 · Bespoke Pyrotechnics Edition
+          </p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       LIGHTBOX MUSEUM UNTUK 6 FOTO
+       ====================================================================== -->
+  <div
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pratinjau foto museum"
+    class="lightbox-overlay fixed inset-0 z-[130] opacity-0 invisible pointer-events-none flex flex-col items-center justify-between px-4 py-6 sm:p-10 bg-[var(--bg-base)]/95 backdrop-blur-xl"
+  >
+    <div class="w-full max-w-5xl flex items-center justify-between">
+      <span id="lightbox-counter" class="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-gold">
+        01 / 06
+      </span>
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Tutup pratinjau"
+        class="atelier-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] uppercase tracking-[0.22em] text-ink focus:outline-none"
+      >
+        <span>Close</span>
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+
+    <div class="relative flex-1 w-full max-w-4xl flex items-center justify-center my-4 min-h-0">
+      <button
+        id="lightbox-prev"
+        type="button"
+        aria-label="Foto sebelumnya"
+        class="atelier-pill absolute left-0 sm:-left-6 z-10 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:text-gold focus:outline-none"
+      >
+        ←
+      </button>
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[68vh] w-auto max-w-[82vw] object-contain rounded-lg border border-[var(--gold-hairline)] shadow-[0_28px_70px_rgba(0,0,0,0.45)] transition-opacity duration-300"
+      />
+      <button
+        id="lightbox-next"
+        type="button"
+        aria-label="Foto berikutnya"
+        class="atelier-pill absolute right-0 sm:-right-6 z-10 w-11 h-11 rounded-full flex items-center justify-center text-ink hover:text-gold focus:outline-none"
+      >
+        →
+      </button>
+    </div>
+
+    <p id="lightbox-caption" class="font-serif italic text-lg sm:text-xl text-ink text-center max-w-lg"></p>
+  </div>
+
+  <!-- ======================================================================
+       LOGIKA LENGKAP: 3D ARMILLARY, HAUTE PYROTECHNICS, AUDIO, & INTERAKSI
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+       * 1. KONFIGURASI UTAMA (Cukup edit bagian ini untuk ganti data klien)
+       * ------------------------------------------------------------------ */
+      const CONFIG = {
+        brand: '2027 · New Year',
+        monogram: 'Z',
+        recipient: 'Ziggi Zagga Family',
+        heroTop: 'Happy New Year',
+        heroBottom: '2027.',
+        heroSubtitle:
+          'Malam ambang tahun yang Shanay sulap untuk Ziggi Zagga Fams, dengan langit yang mekar oleh kembang api.. musik yang mengalun pelan.. dan lampion-lampion yang membawa harapan menuju tahun yang baru.',
+        targetDateISO: '2027-01-01T00:00:00+07:00',
+        trackTitle: 'honeybee',
+        trackArtist: 'Olivia Rodrigo · Or add lagu.mp3',
+        secretNote:
+          '“Wishing you 12 months of success, 52 weeks of laughter, 365 days of fun, 8760 hours of joy, 525600 minutes of good luck, and 31536000 seconds of happiness.”',
+        secretSub: '— Engraved by Shanaya.',
+        letterDate: '01 January 2027',
+        letterSalutation: 'Dear Ziggi Zagga Family,',
+        letterParagraphs: [
+          "Thank you for being part of my 2026, Papi Est, Kakak Muyel, Dede iler, and Dede Kincring! <3. thank you for staying, for the kindness, and for the warmth y’all gimme!",
+          "before we enter a new chapter, let's leave the unnecessary baggage behind, fams! =]. let’s leave the self blaming behind, and then buang kebiasaan menganggap kecil pencapaian sendiri, you did better than you think! i know that. leave the fear of being imperfect, you're allowed to learn as you go. please, leave all those harsh words you keep telling yourself behind. && all the little things that made this year harder than it should’ve been? toss them away!",
+          "i hope one day soon you feel overwhelmed in the best possible way by the love you receive, after all the times you gave so much more than you got in return, after all the times your heart ached and you forgot what you're worth. i hope each of your beautiful wishes come true, and i hope wonderful things happen for you this year.",
+          "be proud of how you've been handling these past years. the silent battles you fought, the moments you had to humble yourself, wiped your own tears, and pat yourself on the back. celebrate our strength!",
+          "PLEASE, be nice to each other :3"
+        ],
+        letterSignature: '— Shanaya Ashbourne.',
+        photos: [
+          {
+            src: 'foto1.jpg',
+            fallback: 'https://placehold.co/750x1000/181511/DFC286?text=foto1.jpg',
+            caption: 'Quiet light before a new year begins.'
+          },
+          {
+            src: 'foto2.jpg',
+            fallback: 'https://placehold.co/750x1000/201C16/E6CCA0?text=foto2.jpg',
+            caption: 'Every gentle laugh we kept from 2026.'
+          },
+          {
+            src: 'foto3.jpg',
+            fallback: 'https://placehold.co/750x1000/1A1714/DFC286?text=foto3.jpg',
+            caption: 'Soft evenings & unspoken gratitude.'
+          },
+          {
+            src: 'foto4.jpg',
+            fallback: 'https://placehold.co/750x1000/221D17/E6CCA0?text=foto4.jpg',
+            caption: 'Still shining through quieter days.'
+          },
+          {
+            src: 'foto5.jpg',
+            fallback: 'https://placehold.co/750x1000/171411/DFC286?text=foto5.jpg',
+            caption: 'Toward softer horizons in 2027.'
+          },
+          {
+            src: 'foto6.jpg',
+            fallback: 'https://placehold.co/750x1000/241F18/F0D9A3?text=foto6.jpg',
+            caption: 'Always cheering for your brightest chapter.'
+          }
+        ],
+        // Palet piroteknik haute-luxury khusus mode Noir (gelap / additive bloom)
+        pyroNoir: [
+          ['255,253,242', '244,214,144', '186,134,53'],  // 0: Champagne Brocade
+          ['255,255,255', '232,238,245', '154,166,181'], // 1: Platinum Diamond
+          ['255,246,242', '242,192,178', '186,106,93'],  // 2: Rose Champagne
+          ['247,251,255', '195,218,247', '94,132,190'],  // 3: Moonlight Sapphire
+          ['255,246,226', '247,196,114', '196,104,40'],  // 4: Warm Amber Silk
+          ['250,245,255', '224,200,245', '132,102,172']  // 5: Soft Amethyst Mist
+        ],
+        // Palet piroteknik tinta emas & tembaga khusus mode Ivory (terang / kontras elegan)
+        pyroIvory: [
+          ['196,148,54', '154,110,36', '98,68,22'],      // 0: Burnished Gold
+          ['112,126,142', '76,90,108', '48,58,72'],      // 1: Slate Platinum
+          ['194,118,108', '158,82,76', '104,48,46'],     // 2: Antique Rose
+          ['98,128,168', '66,94,136', '38,60,94'],       // 3: Dusty Sapphire
+          ['198,126,48', '160,90,28', '108,56,18'],      // 4: Copper Amber
+          ['142,110,162', '106,76,128', '70,48,88']      // 5: Smoked Plum
+        ]
+      };
+
+      const LANTERN_STORAGE_KEY = 'maison_minuit_2027_lanterns_ziggi_v1';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ------------------------------------------------------------------
+       * 2. REFERENSI DOM & STATE UTAMA
+       * ------------------------------------------------------------------ */
+      const rootEl = document.documentElement;
+      const body = document.body;
+      const bgAudio = document.getElementById('bg-audio');
+      const vaultGate = document.getElementById('vault-gate');
+      const sealBtn = document.getElementById('seal-btn');
+      const sealRing = document.getElementById('seal-progress-ring');
+      const sealHint = document.getElementById('seal-hint');
+      const topNav = document.getElementById('top-nav');
+      const scrollProgress = document.getElementById('scroll-progress');
+      const atelierMain = document.getElementById('atelier-main');
+      const softToast = document.getElementById('soft-toast');
+
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeDot = document.getElementById('theme-dot');
+      const themeLabel = document.getElementById('theme-label');
+
+      const navAudioBtn = document.getElementById('nav-audio-btn');
+      const navAudioLabel = document.getElementById('nav-audio-label');
+      const navIconPlay = document.getElementById('nav-icon-play');
+      const navIconPause = document.getElementById('nav-icon-pause');
+      const vinylDisc = document.getElementById('vinyl-disc');
+      const tonearm = document.getElementById('tonearm');
+      const eqBars = document.getElementById('eq-bars');
+      const turntablePlayBtn = document.getElementById('turntable-play-btn');
+      const turntablePlayLabel = document.getElementById('turntable-play-label');
+
+      let currentTheme = 'noir';
+      let isUnlocked = false;
+      let isHoldingSeal = false;
+      let sealHoldRaf = null;
+      let sealHoldProgress = 0;
+      let toastTimer = null;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      // Isi konten teks dinamis dari CONFIG
+      function hydrateConfigContent() {
+        document.getElementById('gate-recipient').textContent = CONFIG.recipient;
+        document.getElementById('gate-monogram').textContent = CONFIG.monogram;
+        document.getElementById('nav-brand').textContent = CONFIG.brand;
+        document.getElementById('hero-top').textContent = CONFIG.heroTop;
+        document.getElementById('hero-bottom').textContent = CONFIG.heroBottom;
+        document.getElementById('hero-subtitle').textContent = CONFIG.heroSubtitle;
+        document.getElementById('track-title').textContent = CONFIG.trackTitle;
+        document.getElementById('track-artist').textContent = CONFIG.trackArtist;
+        document.getElementById('secret-note-text').textContent = CONFIG.secretNote;
+        document.getElementById('secret-note-sub').textContent = CONFIG.secretSub;
+        document.getElementById('letter-date').textContent = CONFIG.letterDate;
+        document.getElementById('letter-salutation').textContent = CONFIG.letterSalutation;
+        document.getElementById('letter-signature').textContent = CONFIG.letterSignature;
+
+        const paraWrap = document.getElementById('letter-paragraphs');
+        paraWrap.innerHTML = '';
+        CONFIG.letterParagraphs.forEach((text) => {
+          const p = document.createElement('p');
+          p.className = 'folio-line';
+          p.textContent = text;
+          paraWrap.appendChild(p);
+        });
+      }
+
+      function showToast(message) {
+        if (!softToast) return;
+        softToast.textContent = message;
+        softToast.classList.remove('opacity-0', 'translate-y-4');
+        softToast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          softToast.classList.remove('opacity-100', 'translate-y-0');
+          softToast.classList.add('opacity-0', 'translate-y-4');
+        }, 3200);
+      }
+
+      /* ------------------------------------------------------------------
+       * 3. AUDIO ENGINE: lagu.mp3 + VELVET SYNTH + OPEN-AIR PYRO SFX
+       * ------------------------------------------------------------------ */
+      function syncAudioUI(playing) {
+        navAudioLabel.textContent = playing ? 'Pause' : 'Play';
+        navIconPlay.classList.toggle('hidden', playing);
+        navIconPause.classList.toggle('hidden', !playing);
+        vinylDisc.classList.toggle('is-spinning', playing);
+        tonearm.classList.toggle('is-playing', playing);
+        eqBars.classList.toggle('is-active', playing);
+        turntablePlayLabel.textContent = playing ? 'Pause Vinyl' : 'Play Vinyl';
+      }
+
+      const AudioEngine = {
+        ctx: null,
+        master: null,
+        noiseBuffer: null,
+        reverbNode: null,
+        playing: false,
+        sfxEnabled: true,
+        usingLocalMp3: false,
+        synthMode: 'musicbox',
+        stepTimer: null,
+        stepIdx: 0,
+        melody: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 369.99, 440.0, 587.33, 440.0, 329.63],
+
+        initCtx() {
+          try {
+            if (!this.ctx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return;
+              this.ctx = new AC();
+              this.master = this.ctx.createGain();
+              this.master.gain.value = 0.24;
+              this.master.connect(this.ctx.destination);
+              this.initPyroNodes();
+            }
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+          } catch (_) {}
+        },
+
+        initPyroNodes() {
+          if (!this.ctx || this.noiseBuffer) return;
+          try {
+            const sr = this.ctx.sampleRate;
+            const len = sr * 2;
+            this.noiseBuffer = this.ctx.createBuffer(1, len, sr);
+            const data = this.noiseBuffer.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              data[i] = Math.random() * 2 - 1;
+            }
+
+            this.reverbNode = this.ctx.createConvolver();
+            const revLen = Math.floor(sr * 2.2);
+            const revBuf = this.ctx.createBuffer(2, revLen, sr);
+            for (let ch = 0; ch < 2; ch++) {
+              const chData = revBuf.getChannelData(ch);
+              for (let i = 0; i < revLen; i++) {
+                const decay = Math.pow(1 - i / revLen, 2.8);
+                chData[i] = (Math.random() * 2 - 1) * decay * 0.5;
+              }
+            }
+            this.reverbNode.buffer = revBuf;
+            const wet = this.ctx.createGain();
+            wet.gain.value = 0.4;
+            this.reverbNode.connect(wet);
+            wet.connect(this.ctx.destination);
+          } catch (_) {}
+        },
+
+        playChime(freq = 523.25, volume = 0.08, duration = 1.6) {
+          if (!this.ctx || !this.master) return;
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const over = this.ctx.createOscillator();
+            osc.type = 'sine';
+            over.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            over.frequency.setValueAtTime(freq * 2, now);
+
+            const g = this.ctx.createGain();
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(volume, now + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            const og = this.ctx.createGain();
+            og.gain.value = 0.14;
+
+            osc.connect(g);
+            over.connect(og);
+            og.connect(g);
+            g.connect(this.master);
+            if (this.reverbNode) g.connect(this.reverbNode);
+
+            osc.start(now);
+            over.start(now);
+            osc.stop(now + duration + 0.05);
+            over.stop(now + duration + 0.05);
+          } catch (_) {}
+        },
+
+        playPadChord(freqs) {
+          if (!this.ctx || !this.master) return;
+          try {
+            const now = this.ctx.currentTime;
+            const lp = this.ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(720, now);
+
+            const g = this.ctx.createGain();
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.075, now + 0.9);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+
+            lp.connect(g);
+            g.connect(this.master);
+            if (this.reverbNode) g.connect(this.reverbNode);
+
+            freqs.forEach((f) => {
+              const osc = this.ctx.createOscillator();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(f, now);
+              osc.connect(lp);
+              osc.start(now);
+              osc.stop(now + 3.5);
+            });
+          } catch (_) {}
+        },
+
+        startSynthLoop() {
+          this.stopSynthLoop();
+          const tick = () => {
+            if (!this.playing || this.usingLocalMp3) return;
+            if (this.synthMode === 'musicbox') {
+              const f = this.melody[this.stepIdx % this.melody.length];
+              this.playChime(f, 0.075, 1.9);
+              if (this.stepIdx % 4 === 0) {
+                this.playChime(f * 0.5, 0.045, 2.8);
+              }
+              this.stepIdx += 1;
+              this.stepTimer = setTimeout(tick, 900);
+            } else {
+              const chords = [
+                [196.0, 246.94, 293.66, 369.99],
+                [164.81, 196.0, 246.94, 329.63],
+                [174.61, 220.0, 261.63, 329.63],
+                [196.0, 220.0, 293.66, 392.0]
+              ];
+              this.playPadChord(chords[this.stepIdx % chords.length]);
+              this.stepIdx += 1;
+              this.stepTimer = setTimeout(tick, 3100);
+            }
+          };
+          tick();
+        },
+
+        stopSynthLoop() {
+          clearTimeout(this.stepTimer);
+          this.stepTimer = null;
+        },
+
+        playPyroLaunch() {
+          if (!this.sfxEnabled || !this.ctx || !this.noiseBuffer) return;
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(125 + Math.random() * 22, now);
+            osc.frequency.exponentialRampToValueAtTime(34, now + 0.22);
+
+            const og = this.ctx.createGain();
+            og.gain.setValueAtTime(0.095, now);
+            og.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+            osc.connect(og);
+            og.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.26);
+
+            const n = this.ctx.createBufferSource();
+            n.buffer = this.noiseBuffer;
+            const bp = this.ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(920, now);
+            bp.frequency.exponentialRampToValueAtTime(320, now + 0.34);
+            bp.Q.value = 1.4;
+            const ng = this.ctx.createGain();
+            ng.gain.setValueAtTime(0.03, now);
+            ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+            n.connect(bp);
+            bp.connect(ng);
+            ng.connect(this.ctx.destination);
+            n.start(now);
+            n.stop(now + 0.38);
+          } catch (_) {}
+        },
+
+        playPyroBurst(power = 1) {
+          if (!this.sfxEnabled || !this.ctx || !this.noiseBuffer) return;
+          try {
+            const now = this.ctx.currentTime;
+            const vol = Math.min(0.45, 0.14 + power * 0.12);
+
+            const sub = this.ctx.createOscillator();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(86 + Math.random() * 18, now);
+            sub.frequency.exponentialRampToValueAtTime(26, now + 0.5 * power);
+            const sg = this.ctx.createGain();
+            sg.gain.setValueAtTime(vol * 0.85, now);
+            sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.62 * power);
+            sub.connect(sg);
+            sg.connect(this.ctx.destination);
+            sub.start(now);
+            sub.stop(now + 0.65 * power);
+
+            const crack = this.ctx.createBufferSource();
+            crack.buffer = this.noiseBuffer;
+            const lp = this.ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(2600, now);
+            lp.frequency.exponentialRampToValueAtTime(150, now + 1.05 * power);
+            const cg = this.ctx.createGain();
+            cg.gain.setValueAtTime(vol * 0.72, now);
+            cg.gain.exponentialRampToValueAtTime(0.0001, now + 1.15 * power);
+            crack.connect(lp);
+            lp.connect(cg);
+            cg.connect(this.ctx.destination);
+            if (this.reverbNode) cg.connect(this.reverbNode);
+            crack.start(now);
+            crack.stop(now + 1.2 * power);
+          } catch (_) {}
+        },
+
+        playPyroGlitter() {
+          if (!this.sfxEnabled || !this.ctx || !this.noiseBuffer) return;
+          try {
+            const now = this.ctx.currentTime;
+            const src = this.ctx.createBufferSource();
+            src.buffer = this.noiseBuffer;
+            const hp = this.ctx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.setValueAtTime(2800 + Math.random() * 1600, now);
+            const g = this.ctx.createGain();
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.022 + Math.random() * 0.018, now + 0.004);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+            src.connect(hp);
+            hp.connect(g);
+            g.connect(this.ctx.destination);
+            if (this.reverbNode) g.connect(this.reverbNode);
+            src.start(now, Math.random() * 0.5, 0.06);
+          } catch (_) {}
+        },
+
+        async play() {
+          this.initCtx();
+          if (this.playing) return;
+          this.playing = true;
+          this.sfxEnabled = true;
+
+          // Coba putar lagu.mp3 lokal; bila tidak tersedia langsung aktifkan synth bawaan
+          try {
+            if (bgAudio && bgAudio.getAttribute('src')) {
+              bgAudio.volume = 0.55;
+              const p = bgAudio.play();
+              if (p !== undefined) await p;
+              this.usingLocalMp3 = true;
+              syncAudioUI(true);
+              return;
+            }
+          } catch (_) {
+            this.usingLocalMp3 = false;
+          }
+
+          this.startSynthLoop();
+          syncAudioUI(true);
+        },
+
+        pause() {
+          this.playing = false;
+          this.sfxEnabled = false;
+          try { bgAudio.pause(); } catch (_) {}
+          this.stopSynthLoop();
+          syncAudioUI(false);
+        },
+
+        toggle() {
+          if (this.playing) this.pause();
+          else this.play();
+        }
+      };
+
+      navAudioBtn.addEventListener('click', () => AudioEngine.toggle());
+      turntablePlayBtn.addEventListener('click', () => AudioEngine.toggle());
+
+      document.querySelectorAll('.synth-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-synth-mode') || 'musicbox';
+          AudioEngine.synthMode = mode;
+          document.querySelectorAll('.synth-mode-btn').forEach((b) => {
+            const active = b.getAttribute('data-synth-mode') === mode;
+            b.classList.toggle('bg-[var(--gold)]', active);
+            b.classList.toggle('text-[#0B0A08]', active);
+            b.classList.toggle('text-ink-soft', !active);
+          });
+          if (AudioEngine.playing && !AudioEngine.usingLocalMp3) {
+            AudioEngine.startSynthLoop();
+          }
+          showToast(mode === 'musicbox' ? 'Mode audio: Music Box.' : 'Mode audio: Warm Pad.');
+        });
+      });
+
+      /* ------------------------------------------------------------------
+       * 4. DUAL-THEME SWITCHER (NOIR SALON ↔ IVORY ATELIER)
+       * ------------------------------------------------------------------ */
+      let threeReady = false;
+      let threeRings = [];
+      let threeStarMat = null;
+
+      function applyTheme(theme) {
+        currentTheme = theme === 'ivory' ? 'ivory' : 'noir';
+        rootEl.setAttribute('data-theme', currentTheme);
+        const isIvory = currentTheme === 'ivory';
+
+        themeLabel.textContent = isIvory ? 'Noir' : 'Ivory';
+        themeDot.style.backgroundColor = isIvory ? '#0B0A08' : '#F6F2EA';
+
+        // Sesuaikan warna cincin 3D bila WebGL aktif
+        if (threeReady) {
+          threeRings.forEach((ring, idx) => {
+            if (ring.material) {
+              ring.material.color.setHex(isIvory ? (idx === 0 ? 0x9e772e : 0xb5914b) : (idx === 0 ? 0xdfc286 : 0xb89652));
+              ring.material.opacity = isIvory ? 0.34 - idx * 0.06 : 0.42 - idx * 0.07;
+            }
+          });
+          if (threeStarMat) {
+            threeStarMat.color.setHex(isIvory ? 0x9e772e : 0xf6e6c0);
+            threeStarMat.opacity = isIvory ? 0.45 : 0.65;
+          }
+        }
+      }
+
+      themeToggle.addEventListener('click', () => {
+        applyTheme(currentTheme === 'noir' ? 'ivory' : 'noir');
+        showToast(currentTheme === 'ivory' ? 'Ivory Atelier diaktifkan.' : 'Noir Salon diaktifkan.');
+      });
+
+      /* ------------------------------------------------------------------
+       * 5. OBJEK 3D CELESTIAL ARMILLARY (Three.js r128 + Safe Fallback)
+       * ------------------------------------------------------------------ */
+      const threeContainerEl = document.getElementById('three-container');
+      let threeRenderer = null;
+      let threeScene = null;
+      let threeCamera = null;
+      let armillaryGroup = null;
+      let threeParticles = null;
+
+      function initThreeScene() {
+        try {
+          if (typeof THREE === 'undefined' || !threeContainerEl) return false;
+          threeScene = new THREE.Scene();
+          threeCamera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+          threeCamera.position.z = 7.4;
+
+          threeRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+          threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          threeRenderer.setSize(window.innerWidth, window.innerHeight);
+          threeContainerEl.innerHTML = '';
+          threeContainerEl.appendChild(threeRenderer.domElement);
+
+          armillaryGroup = new THREE.Group();
+          threeScene.add(armillaryGroup);
+
+          threeRings = [];
+          const configs = [
+            { r: 2.35, tube: 0.008, rx: 0.55, ry: 0.2 },
+            { r: 1.92, tube: 0.006, rx: 1.15, ry: -0.45 },
+            { r: 1.48, tube: 0.0055, rx: -0.7, ry: 0.85 }
+          ];
+          configs.forEach((cfg, idx) => {
+            const geom = new THREE.TorusGeometry(cfg.r, cfg.tube, 12, 120);
+            const mat = new THREE.MeshBasicMaterial({
+              color: idx === 0 ? 0xdfc286 : 0xb89652,
+              transparent: true,
+              opacity: 0.4 - idx * 0.07
+            });
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.rotation.set(cfg.rx, cfg.ry, 0);
+            armillaryGroup.add(mesh);
+            threeRings.push(mesh);
+          });
+
+          // Debu bintang 3D halus
+          const starCount = window.innerWidth < 640 ? 90 : 180;
+          const positions = new Float32Array(starCount * 3);
+          for (let i = 0; i < starCount; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 14;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - 1.5;
+          }
+          const starGeo = new THREE.BufferGeometry();
+          starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          threeStarMat = new THREE.PointsMaterial({
+            color: 0xf6e6c0,
+            size: 0.042,
+            transparent: true,
+            opacity: 0.6
+          });
+          threeParticles = new THREE.Points(starGeo, threeStarMat);
+          threeScene.add(threeParticles);
+
+          threeReady = true;
+          return true;
+        } catch (_) {
+          threeReady = false;
+          return false;
+        }
+      }
+
+      /* ------------------------------------------------------------------
+       * 6. FX CANVAS 2D: HAUTE PYROTECHNICS, SKY LANTERNS, & SPARKS
+       * ------------------------------------------------------------------ */
+      const fxCanvas = document.getElementById('fx-canvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const sparks = [];
+      const lanterns = [];
+      const fallbackStars = [];
+
+      const pyroShells = [];
+      const pyroStars = [];
+      const pyroSmoke = [];
+      const pyroFlashes = [];
+      const glowSpriteCache = new Map();
+      let autoPyroEnabled = true;
+      let autoPyroTimer = null;
+      let finaleInterval = null;
+      let pyroShake = 0;
+      let lastFxTime = 0;
+
+      const MAX_PYRO_STARS = () => (W < 640 ? 760 : 1450);
+
+      function initFallbackStars() {
+        fallbackStars.length = 0;
+        const count = W < 640 ? 45 : 85;
+        for (let i = 0; i < count; i++) {
+          fallbackStars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 0.5 + Math.random() * 1.4,
+            alpha: 0.16 + Math.random() * 0.45,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function getGlowSprite(rgbStr) {
+        const cached = glowSpriteCache.get(rgbStr);
+        if (cached) return cached;
+        const c = document.createElement('canvas');
+        c.width = 48;
+        c.height = 48;
+        const g = c.getContext('2d');
+        const grad = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+        grad.addColorStop(0, `rgba(${rgbStr}, 0.96)`);
+        grad.addColorStop(0.26, `rgba(${rgbStr}, 0.5)`);
+        grad.addColorStop(0.62, `rgba(${rgbStr}, 0.14)`);
+        grad.addColorStop(1, `rgba(${rgbStr}, 0)`);
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 48, 48);
+        glowSpriteCache.set(rgbStr, c);
+        return c;
+      }
+
+      function getPyroPalette(idx = null) {
+        const bank = currentTheme === 'ivory' ? CONFIG.pyroIvory : CONFIG.pyroNoir;
+        const chosen = idx !== null ? Math.abs(idx) % bank.length : Math.floor(Math.random() * bank.length);
+        return { index: chosen, colors: bank[chosen] };
+      }
+
+      function spawnGoldSparks(x, y, count = 20) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const spd = 0.8 + Math.random() * 2.8;
+          sparks.push({
+            x, y,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd - 0.6,
+            r: 1.2 + Math.random() * 2,
+            life: 0,
+            maxLife: 40 + Math.random() * 35
+          });
+        }
+      }
+
+      function launchPaperLantern(wishText = '', startX = null) {
+        lanterns.push({
+          x: startX !== null ? startX : W * (0.2 + Math.random() * 0.6),
+          y: H + 35,
+          vy: -0.62 - Math.random() * 0.42,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.015 + Math.random() * 0.012,
+          scale: wishText ? 1.08 : 0.72 + Math.random() * 0.3,
+          text: wishText,
+          alpha: 0
+        });
+      }
+
+      function launchPyroShell(targetX, targetY, opts = {}) {
+        const startX = opts.startX !== undefined
+          ? opts.startX
+          : Math.max(W * 0.1, Math.min(W * 0.9, targetX + (Math.random() - 0.5) * W * 0.12));
+        const startY = H + 12;
+        const flightFrames = opts.flightFrames || (44 + Math.random() * 14);
+        const gravity = 0.085;
+        const vx = (targetX - startX) / flightFrames;
+        const vy = (targetY - startY - 0.5 * gravity * flightFrames * flightFrames) / flightFrames;
+
+        const types = ['brocade', 'pistil', 'crossette', 'ghost', 'saturn', 'willow'];
+        const chosenType = opts.type || types[Math.floor(Math.random() * types.length)];
+        const pal = getPyroPalette(opts.paletteIdx !== undefined ? opts.paletteIdx : null);
+
+        pyroShells.push({
+          x: startX,
+          y: startY,
+          vx,
+          vy,
+          gravity,
+          age: 0,
+          fuseTime: flightFrames,
+          type: chosenType,
+          paletteIdx: pal.index,
+          secondaryIdx: opts.secondaryIdx !== undefined ? opts.secondaryIdx : (pal.index + 1) % CONFIG.pyroNoir.length,
+          power: opts.power || (0.9 + Math.random() * 0.36),
+          wobble: Math.random() * Math.PI * 2,
+          trail: []
+        });
+
+        AudioEngine.playPyroLaunch();
+      }
+
+      function addPyroSmoke(x, y, size, rgbStr) {
+        if (pyroSmoke.length > 52) pyroSmoke.shift();
+        pyroSmoke.push({
+          x,
+          y,
+          r: size,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -0.07 - Math.random() * 0.12,
+          alpha: currentTheme === 'ivory' ? 0.06 : 0.095,
+          rgb: rgbStr,
+          grow: 0.36 + Math.random() * 0.28
+        });
+      }
+
+      function addPyroFlash(x, y, radius, rgbStr, alpha) {
+        pyroFlashes.push({
+          x, y, radius: Math.max(20, radius), rgb: rgbStr, alpha
+        });
+        for (let i = 0; i < pyroSmoke.length; i++) {
+          const sm = pyroSmoke[i];
+          if (Math.hypot(sm.x - x, sm.y - y) < radius * 1.15) {
+            sm.rgb = rgbStr;
+            sm.alpha = Math.min(currentTheme === 'ivory' ? 0.11 : 0.2, sm.alpha + 0.055);
+          }
+        }
+      }
+
+      function pushPyroStar(star) {
+        if (pyroStars.length >= MAX_PYRO_STARS()) return;
+        pyroStars.push(star);
+      }
+
+      function detonatePyroShell(sh) {
+        const { x, y, type, power, paletteIdx, secondaryIdx } = sh;
+        const primary = getPyroPalette(paletteIdx).colors;
+        const secondary = getPyroPalette(secondaryIdx).colors;
+        const scale = Math.max(0.58, Math.min(1.16, Math.min(W, H) / 680)) * power;
+
+        AudioEngine.playPyroBurst(power);
+        pyroShake = Math.min(2.6, pyroShake + power * 1.15);
+
+        addPyroFlash(x, y, 250 * scale + 60, primary[1], currentTheme === 'ivory' ? 0.16 : 0.26);
+        addPyroFlash(x, y, 95 * scale, primary[0], currentTheme === 'ivory' ? 0.24 : 0.44);
+
+        for (let s = 0; s < 4; s++) {
+          addPyroSmoke(x + (Math.random() - 0.5) * 34, y + (Math.random() - 0.5) * 28, 24 + Math.random() * 24, primary[1]);
+        }
+
+        if (type === 'heart') {
+          const count = W < 640 ? 84 : 118;
+          for (let i = 0; i < count; i++) {
+            const t = (Math.PI * 2 * i) / count;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const spd = 0.215 * scale * (0.96 + Math.random() * 0.08);
+            pushPyroStar({
+              x, y, vx: hx * spd, vy: hy * spd,
+              gravity: 0.02, drag: 0.969, life: 0, maxLife: 118 + Math.random() * 32,
+              size: 2.15, colors: primary, swapColors: null,
+              trail: [], maxTrail: 7, glitter: Math.random() > 0.35, split: false
+            });
+          }
+          for (let i = 0; i < 28; i++) {
+            const a = (Math.PI * 2 * i) / 28;
+            const spd = 1.65 * scale;
+            pushPyroStar({
+              x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+              gravity: 0.025, drag: 0.96, life: 0, maxLife: 72 + Math.random() * 20,
+              size: 1.5, colors: secondary, swapColors: null,
+              trail: [], maxTrail: 4, glitter: true, split: false
+            });
+          }
+          return;
+        }
+
+        if (type === 'saturn') {
+          const ringCount = W < 640 ? 64 : 92;
+          const tilt = (Math.random() - 0.5) * 0.65;
+          const squash = 0.34;
+          for (let i = 0; i < ringCount; i++) {
+            const a = (Math.PI * 2 * i) / ringCount;
+            const rx = Math.cos(a) * 5.2 * scale;
+            const ry = Math.sin(a) * 5.2 * squash * scale;
+            pushPyroStar({
+              x, y,
+              vx: rx * Math.cos(tilt) - ry * Math.sin(tilt),
+              vy: rx * Math.sin(tilt) + ry * Math.cos(tilt),
+              gravity: 0.028, drag: 0.966, life: 0, maxLife: 112 + Math.random() * 26,
+              size: 2.0, colors: primary, swapColors: null,
+              trail: [], maxTrail: 8, glitter: true, split: false
+            });
+          }
+          const coreCount = W < 640 ? 48 : 70;
+          for (let i = 0; i < coreCount; i++) {
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            const spd = (2.25 + Math.random() * 0.45) * scale;
+            pushPyroStar({
+              x, y,
+              vx: Math.sin(phi) * Math.cos(theta) * spd,
+              vy: Math.sin(phi) * Math.sin(theta) * spd,
+              gravity: 0.032, drag: 0.965, life: 0, maxLife: 92 + Math.random() * 24,
+              size: 1.85, colors: secondary, swapColors: null,
+              trail: [], maxTrail: 5, glitter: i % 2 === 0, split: false
+            });
+          }
+          return;
+        }
+
+        if (type === 'crossette') {
+          const cometCount = W < 640 ? 18 : 26;
+          for (let i = 0; i < cometCount; i++) {
+            const a = (Math.PI * 2 * i) / cometCount + (Math.random() - 0.5) * 0.14;
+            const spd = (4.2 + Math.random() * 1.1) * scale;
+            pushPyroStar({
+              x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+              gravity: 0.044, drag: 0.968, life: 0, maxLife: 105 + Math.random() * 20,
+              size: 2.45, colors: primary, swapColors: secondary,
+              trail: [], maxTrail: 10, glitter: true,
+              split: true, didSplit: false, splitAt: 0.34 + Math.random() * 0.08
+            });
+          }
+          return;
+        }
+
+        const isHeavy = type === 'brocade' || type === 'willow';
+        const isGhost = type === 'ghost';
+        const isPistil = type === 'pistil';
+        const count = W < 640 ? (isHeavy ? 96 : 80) : (isHeavy ? 148 : 118);
+        const speedBase = type === 'brocade' ? 5.15 : type === 'willow' ? 4.05 : 4.85;
+        const drag = isHeavy ? 0.959 : 0.967;
+        const gravity = type === 'brocade' ? 0.056 : type === 'willow' ? 0.062 : 0.036;
+        const maxLifeBase = isHeavy ? 142 : 104;
+        const maxTrail = W < 640 ? (isHeavy ? 9 : 6) : (isHeavy ? 14 : 9);
+
+        for (let i = 0; i < count; i++) {
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          const shellBias = 0.78 + Math.random() * 0.32;
+          const spd = speedBase * scale * shellBias;
+
+          pushPyroStar({
+            x, y,
+            vx: Math.sin(phi) * Math.cos(theta) * spd,
+            vy: Math.sin(phi) * Math.sin(theta) * spd,
+            gravity: gravity * (0.9 + Math.random() * 0.2),
+            drag: drag - Math.random() * 0.006,
+            life: 0, maxLife: maxLifeBase + Math.random() * 44,
+            size: (isHeavy ? 1.85 : 1.75) + Math.random() * 1.0,
+            colors: isHeavy ? getPyroPalette(0).colors : primary,
+            swapColors: isGhost ? secondary : null,
+            trail: [], maxTrail,
+            glitter: isHeavy || Math.random() > 0.45,
+            split: false
+          });
+        }
+
+        if (isPistil || type === 'brocade') {
+          const innerCount = W < 640 ? 28 : 42;
+          const innerPal = type === 'brocade' ? getPyroPalette(1).colors : secondary;
+          for (let i = 0; i < innerCount; i++) {
+            const a = (Math.PI * 2 * i) / innerCount + Math.random() * 0.12;
+            const spd = (1.75 + Math.random() * 0.85) * scale;
+            pushPyroStar({
+              x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+              gravity: 0.032, drag: 0.962, life: 0, maxLife: 78 + Math.random() * 24,
+              size: 1.75, colors: innerPal, swapColors: null,
+              trail: [], maxTrail: 5, glitter: true, split: false
+            });
+          }
+        }
+      }
+
+      function firePyroPreset(preset) {
+        AudioEngine.initCtx();
+        if (preset === 'brocade') {
+          launchPyroShell(W * 0.5, H * 0.24, { type: 'brocade', paletteIdx: 0, power: 1.28, flightFrames: 42 });
+          setTimeout(() => launchPyroShell(W * 0.26, H * 0.3, { type: 'willow', paletteIdx: 0, power: 1.05, flightFrames: 38 }), 220);
+          setTimeout(() => launchPyroShell(W * 0.74, H * 0.3, { type: 'willow', paletteIdx: 0, power: 1.05, flightFrames: 40 }), 220);
+          return;
+        }
+        if (preset === 'crossette') {
+          launchPyroShell(W * 0.32, H * 0.27, { type: 'crossette', paletteIdx: 1, secondaryIdx: 0, power: 1.16, flightFrames: 40 });
+          setTimeout(() => launchPyroShell(W * 0.68, H * 0.25, { type: 'crossette', paletteIdx: 2, secondaryIdx: 0, power: 1.18, flightFrames: 42 }), 260);
+          return;
+        }
+        if (preset === 'saturn') {
+          launchPyroShell(W * 0.5, H * 0.26, { type: 'saturn', paletteIdx: 0, secondaryIdx: 3, power: 1.22, flightFrames: 42 });
+          setTimeout(() => launchPyroShell(W * 0.28, H * 0.28, { type: 'pistil', paletteIdx: 3, secondaryIdx: 0, power: 1.02, flightFrames: 38 }), 320);
+          setTimeout(() => launchPyroShell(W * 0.72, H * 0.28, { type: 'pistil', paletteIdx: 2, secondaryIdx: 0, power: 1.02, flightFrames: 40 }), 480);
+          return;
+        }
+        startGrandFinale();
+      }
+
+      function launchOpeningPyroSalute() {
+        launchPyroShell(W * 0.25, H * 0.28, { type: 'brocade', paletteIdx: 0, power: 1.06, flightFrames: 38 });
+        setTimeout(() => launchPyroShell(W * 0.75, H * 0.28, { type: 'brocade', paletteIdx: 0, power: 1.06, flightFrames: 38 }), 160);
+        setTimeout(() => launchPyroShell(W * 0.5, H * 0.22, { type: 'saturn', paletteIdx: 0, secondaryIdx: 2, power: 1.25, flightFrames: 44 }), 420);
+        setTimeout(() => launchPyroShell(W * 0.5, H * 0.26, { type: 'heart', paletteIdx: 2, secondaryIdx: 0, power: 1.14, flightFrames: 44 }), 1050);
+      }
+
+      function startGrandFinale() {
+        clearInterval(finaleInterval);
+        let wave = 0;
+        showToast(`Grand Finale 2027 — Happy New Year, ${CONFIG.recipient}!`);
+        launchPyroShell(W * 0.2, H * 0.3, { type: 'willow', paletteIdx: 0, power: 1.1, flightFrames: 36 });
+        launchPyroShell(W * 0.8, H * 0.3, { type: 'willow', paletteIdx: 0, power: 1.1, flightFrames: 36 });
+
+        finaleInterval = setInterval(() => {
+          wave += 1;
+          const x = W * (0.14 + Math.random() * 0.72);
+          const y = H * (0.16 + Math.random() * 0.24);
+          const cycle = ['brocade', 'crossette', 'ghost', 'saturn', 'pistil'];
+          launchPyroShell(x, y, {
+            type: cycle[wave % cycle.length],
+            paletteIdx: wave % 4,
+            secondaryIdx: (wave + 2) % 4,
+            power: 1.08 + Math.random() * 0.28,
+            flightFrames: 34 + Math.random() * 12
+          });
+
+          if (wave >= 8) {
+            clearInterval(finaleInterval);
+            finaleInterval = null;
+            setTimeout(() => {
+              launchPyroShell(W * 0.28, H * 0.26, { type: 'brocade', paletteIdx: 0, power: 1.26, flightFrames: 40 });
+              launchPyroShell(W * 0.72, H * 0.26, { type: 'brocade', paletteIdx: 0, power: 1.26, flightFrames: 40 });
+              launchPyroShell(W * 0.5, H * 0.21, { type: 'heart', paletteIdx: 2, secondaryIdx: 0, power: 1.34, flightFrames: 44 });
+            }, 420);
+          }
+        }, 360);
+      }
+
+      function scheduleAutoPyro(delayMs) {
+        clearTimeout(autoPyroTimer);
+        if (!isUnlocked || !autoPyroEnabled) return;
+        const wait = delayMs !== undefined ? delayMs : (prefersReducedMotion ? 4800 : 2200 + Math.random() * 2100);
+        autoPyroTimer = setTimeout(() => {
+          if (isUnlocked && autoPyroEnabled && !document.hidden) {
+            const tx = W * (0.14 + Math.random() * 0.72);
+            const ty = H * (0.15 + Math.random() * 0.28);
+            launchPyroShell(tx, ty, { power: 0.85 + Math.random() * 0.34 });
+          }
+          scheduleAutoPyro();
+        }, wait);
+      }
+
+      function renderPyrotechnics(now, dt, isIvory) {
+        const horizonY = H * 0.9;
+
+        if (threeContainerEl) {
+          if (pyroShake > 0.04 && !prefersReducedMotion) {
+            const sx = (Math.random() - 0.5) * pyroShake * 2;
+            const sy = (Math.random() - 0.5) * pyroShake * 2;
+            threeContainerEl.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
+            pyroShake *= Math.pow(0.84, dt);
+          } else {
+            pyroShake = 0;
+            threeContainerEl.style.transform = '';
+          }
+        }
+
+        // Asap tipis yang memantulkan warna ledakan
+        fxCtx.globalCompositeOperation = isIvory ? 'source-over' : 'screen';
+        for (let i = pyroSmoke.length - 1; i >= 0; i--) {
+          const sm = pyroSmoke[i];
+          sm.x += sm.vx * dt;
+          sm.y += sm.vy * dt;
+          sm.r += sm.grow * dt;
+          sm.alpha *= Math.pow(0.985, dt);
+          const sg = fxCtx.createRadialGradient(sm.x, sm.y, 0, sm.x, sm.y, sm.r);
+          sg.addColorStop(0, `rgba(${sm.rgb}, ${sm.alpha})`);
+          sg.addColorStop(1, `rgba(${sm.rgb}, 0)`);
+          fxCtx.fillStyle = sg;
+          fxCtx.beginPath();
+          fxCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+          fxCtx.fill();
+          if (sm.alpha < 0.005) pyroSmoke.splice(i, 1);
+        }
+
+        // Kilatan cahaya atmosferik + pantulan tipis bawah layar
+        fxCtx.globalCompositeOperation = isIvory ? 'source-over' : 'lighter';
+        for (let i = pyroFlashes.length - 1; i >= 0; i--) {
+          const f = pyroFlashes[i];
+          const fg = fxCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius);
+          fg.addColorStop(0, `rgba(${f.rgb}, ${f.alpha})`);
+          fg.addColorStop(0.45, `rgba(${f.rgb}, ${f.alpha * 0.28})`);
+          fg.addColorStop(1, `rgba(${f.rgb}, 0)`);
+          fxCtx.fillStyle = fg;
+          fxCtx.fillRect(f.x - f.radius, f.y - f.radius, f.radius * 2, f.radius * 2);
+
+          const rg = fxCtx.createRadialGradient(f.x, horizonY + 14, 4, f.x, horizonY + 18, Math.max(24, f.radius * 0.6));
+          rg.addColorStop(0, `rgba(${f.rgb}, ${f.alpha * (isIvory ? 0.24 : 0.36)})`);
+          rg.addColorStop(1, `rgba(${f.rgb}, 0)`);
+          fxCtx.fillStyle = rg;
+          fxCtx.fillRect(0, horizonY - 12, W, H - horizonY + 16);
+
+          f.alpha *= Math.pow(0.89, dt);
+          if (f.alpha < 0.006) pyroFlashes.splice(i, 1);
+        }
+
+        // Roket naik
+        for (let i = pyroShells.length - 1; i >= 0; i--) {
+          const sh = pyroShells[i];
+          sh.trail.push({ x: sh.x, y: sh.y });
+          if (sh.trail.length > 11) sh.trail.shift();
+
+          sh.x += (sh.vx + Math.sin(sh.age * 0.24 + sh.wobble) * 0.2) * dt;
+          sh.y += sh.vy * dt;
+          sh.vy += sh.gravity * dt;
+          sh.age += dt;
+
+          const pal = getPyroPalette(sh.paletteIdx).colors;
+          if (sh.trail.length > 1) {
+            fxCtx.beginPath();
+            fxCtx.moveTo(sh.trail[0].x, sh.trail[0].y);
+            for (let t = 1; t < sh.trail.length; t++) {
+              fxCtx.lineTo(sh.trail[t].x, sh.trail[t].y);
+            }
+            fxCtx.strokeStyle = `rgba(${pal[1]}, ${isIvory ? 0.55 : 0.62})`;
+            fxCtx.lineWidth = 1.5;
+            fxCtx.lineCap = 'round';
+            fxCtx.stroke();
+          }
+
+          const head = getGlowSprite(pal[0]);
+          fxCtx.drawImage(head, sh.x - 10, sh.y - 10, 20, 20);
+
+          if (Math.random() > 0.45 && pyroStars.length < MAX_PYRO_STARS()) {
+            pushPyroStar({
+              x: sh.x, y: sh.y,
+              vx: (Math.random() - 0.5) * 0.45,
+              vy: 0.4 + Math.random() * 0.5,
+              gravity: 0.03, drag: 0.94,
+              life: 0, maxLife: 16 + Math.random() * 10,
+              size: 1.15, colors: pal, swapColors: null,
+              trail: [], maxTrail: 2, glitter: false, split: false
+            });
+          }
+
+          if (sh.age >= sh.fuseTime || sh.vy > 0.35) {
+            detonatePyroShell(sh);
+            pyroShells.splice(i, 1);
+          }
+        }
+
+        // Bintang partikel ledakan
+        for (let i = pyroStars.length - 1; i >= 0; i--) {
+          const p = pyroStars[i];
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > p.maxTrail) p.trail.shift();
+
+          p.vx *= Math.pow(p.drag, dt);
+          p.vy *= Math.pow(p.drag, dt);
+          p.vy += p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life += dt;
+
+          const prog = p.life / p.maxLife;
+          if (prog >= 1 || p.y > H + 30) {
+            pyroStars.splice(i, 1);
+            continue;
+          }
+
+          if (p.split && !p.didSplit && prog >= p.splitAt) {
+            p.didSplit = true;
+            if (Math.random() > 0.45) AudioEngine.playPyroGlitter();
+            const palSwap = p.swapColors || p.colors;
+            const baseA = Math.atan2(p.vy, p.vx);
+            for (let k = 0; k < 4; k++) {
+              const ang = baseA + (k * Math.PI) / 2;
+              const spd = 2.6 + Math.random() * 0.7;
+              pushPyroStar({
+                x: p.x, y: p.y,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                gravity: 0.042, drag: 0.96, life: 0, maxLife: 62 + Math.random() * 20,
+                size: 1.75, colors: palSwap, swapColors: null,
+                trail: [], maxTrail: 8, glitter: true, split: false
+              });
+            }
+            pyroStars.splice(i, 1);
+            continue;
+          }
+
+          const activeColors = p.swapColors && prog > 0.42 ? p.swapColors : p.colors;
+          const colorStr = prog < 0.16 ? activeColors[0] : prog < 0.62 ? activeColors[1] : activeColors[2];
+          let alpha = Math.pow(1 - prog, 1.42);
+          if (p.glitter && prog > 0.42) {
+            alpha *= 0.35 + Math.random() * 0.78;
+            if (prog > 0.78 && Math.random() > 0.996) AudioEngine.playPyroGlitter();
+          }
+          if (isIvory) alpha *= 0.88;
+
+          if (p.trail.length > 1) {
+            const first = p.trail[0];
+            const last = p.trail[p.trail.length - 1];
+            const tg = fxCtx.createLinearGradient(first.x, first.y, last.x, last.y);
+            tg.addColorStop(0, `rgba(${activeColors[2]}, 0)`);
+            tg.addColorStop(1, `rgba(${colorStr}, ${alpha * 0.86})`);
+            fxCtx.beginPath();
+            fxCtx.moveTo(first.x, first.y);
+            for (let t = 1; t < p.trail.length; t++) {
+              fxCtx.lineTo(p.trail[t].x, p.trail[t].y);
+            }
+            fxCtx.strokeStyle = tg;
+            fxCtx.lineWidth = Math.max(0.65, p.size * (1 - prog * 0.45));
+            fxCtx.lineCap = 'round';
+            fxCtx.stroke();
+          }
+
+          const sprite = getGlowSprite(prog < 0.2 ? activeColors[0] : colorStr);
+          const drawSize = p.size * (isIvory ? 5.2 : 6.4) * (1 - prog * 0.28);
+          fxCtx.globalAlpha = Math.max(0, Math.min(1, alpha));
+          fxCtx.drawImage(sprite, p.x - drawSize / 2, p.y - drawSize / 2, drawSize, drawSize);
+
+          if (i % 5 === 0 && alpha > 0.28 && p.y < horizonY) {
+            const ry = horizonY + (horizonY - p.y) * 0.08;
+            if (ry < H) {
+              fxCtx.fillStyle = `rgba(${colorStr}, ${alpha * (isIvory ? 0.14 : 0.18)})`;
+              fxCtx.fillRect(p.x - 1, ry, 2 + Math.sin(now * 0.012 + p.x) * 1.4, 2);
+            }
+          }
+        }
+
+        fxCtx.globalAlpha = 1;
+        fxCtx.globalCompositeOperation = 'source-over';
+      }
+
+      function animateVisuals(now) {
+        if (!lastFxTime) lastFxTime = now;
+        const dt = Math.min(1.8, (now - lastFxTime) / 16.6667);
+        lastFxTime = now;
+        const isIvory = currentTheme === 'ivory';
+
+        // Update 3D armillary rings & parallax kursor
+        if (threeReady && threeRenderer && armillaryGroup) {
+          const scrollRatio = Math.min(1, (window.scrollY || 0) / Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+          const targetRotX = pointerY * 0.28 + scrollRatio * 0.9;
+          const targetRotY = pointerX * 0.35 + now * 0.00018;
+          armillaryGroup.rotation.x += (targetRotX - armillaryGroup.rotation.x) * 0.04;
+          armillaryGroup.rotation.y += (targetRotY - armillaryGroup.rotation.y) * 0.04;
+          threeRings.forEach((ring, idx) => {
+            ring.rotation.z += 0.0012 * (idx % 2 === 0 ? 1 : -1) * dt;
+          });
+          if (threeParticles) {
+            threeParticles.rotation.y = now * 0.00005;
+          }
+          threeRenderer.render(threeScene, threeCamera);
+        }
+
+        fxCtx.clearRect(0, 0, W, H);
+
+        // Fallback bintang & cincin halus 2D bila WebGL tidak aktif
+        if (!threeReady) {
+          const starCol = isIvory ? '158, 119, 46' : '240, 224, 186';
+          for (let i = 0; i < fallbackStars.length; i++) {
+            const st = fallbackStars[i];
+            const tw = 0.65 + Math.sin(now * 0.0015 + st.phase) * 0.35;
+            fxCtx.fillStyle = `rgba(${starCol}, ${st.alpha * tw})`;
+            fxCtx.beginPath();
+            fxCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+          fxCtx.save();
+          fxCtx.translate(W / 2, H * 0.45);
+          fxCtx.rotate(now * 0.00012);
+          fxCtx.strokeStyle = isIvory ? 'rgba(158, 119, 46, 0.16)' : 'rgba(223, 194, 134, 0.16)';
+          fxCtx.lineWidth = 1;
+          fxCtx.beginPath();
+          fxCtx.ellipse(0, 0, Math.min(W, H) * 0.34, Math.min(W, H) * 0.14, 0.3, 0, Math.PI * 2);
+          fxCtx.stroke();
+          fxCtx.beginPath();
+          fxCtx.ellipse(0, 0, Math.min(W, H) * 0.28, Math.min(W, H) * 0.12, -0.5, 0, Math.PI * 2);
+          fxCtx.stroke();
+          fxCtx.restore();
+        }
+
+        // Mesin kembang api Haute-Pyrotechnics
+        renderPyrotechnics(now, dt, isIvory);
+
+        // Lampion kertas hangat yang melayang naik
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const l = lanterns[i];
+          l.y += l.vy * dt;
+          l.x += Math.sin(now * 0.0015 + l.swayPhase) * 0.35 * dt;
+          l.alpha = l.y < 140 ? Math.max(0, l.y / 140) : Math.min(1, l.alpha + 0.03 * dt);
+
+          fxCtx.save();
+          fxCtx.translate(l.x, l.y);
+          fxCtx.scale(l.scale, l.scale);
+          fxCtx.globalAlpha = l.alpha * (isIvory ? 0.92 : 0.95);
+
+          const aura = fxCtx.createRadialGradient(0, 0, 2, 0, 0, 42);
+          aura.addColorStop(0, isIvory ? 'rgba(224, 172, 86, 0.42)' : 'rgba(255, 214, 128, 0.42)');
+          aura.addColorStop(1, 'rgba(255, 214, 128, 0)');
+          fxCtx.fillStyle = aura;
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, 42, 0, Math.PI * 2);
+          fxCtx.fill();
+
+          const lGrad = fxCtx.createLinearGradient(0, -16, 0, 16);
+          lGrad.addColorStop(0, isIvory ? '#E8C680' : '#FFF1C8');
+          lGrad.addColorStop(0.6, isIvory ? '#C99646' : '#F4BE6A');
+          lGrad.addColorStop(1, isIvory ? '#9B6B28' : '#C97B30');
+          fxCtx.fillStyle = lGrad;
+          fxCtx.beginPath();
+          fxCtx.moveTo(-11, 14);
+          fxCtx.quadraticCurveTo(-15, -2, -9, -14);
+          fxCtx.lineTo(9, -14);
+          fxCtx.quadraticCurveTo(15, -2, 11, 14);
+          fxCtx.closePath();
+          fxCtx.fill();
+
+          if (l.text) {
+            fxCtx.font = 'italic 13px "Cormorant Garamond", Georgia, serif';
+            fxCtx.textAlign = 'center';
+            fxCtx.fillStyle = isIvory ? '#574321' : '#F6E8C8';
+            fxCtx.fillText(`“${l.text}”`, 0, 32);
+          }
+
+          fxCtx.restore();
+          if (l.y < -80) lanterns.splice(i, 1);
+        }
+
+        // Percikan debu emas halus (saat buka segel / lampion)
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vy += 0.04 * dt;
+          sp.life += dt;
+          const prog = sp.life / sp.maxLife;
+          if (prog >= 1) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          fxCtx.fillStyle = isIvory
+            ? `rgba(158, 119, 46, ${1 - prog})`
+            : `rgba(244, 214, 144, ${1 - prog})`;
+          fxCtx.beginPath();
+          fxCtx.arc(sp.x, sp.y, sp.r * (1 - prog * 0.4), 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+
+        window.requestAnimationFrame(animateVisuals);
+      }
+
+      function handleResize() {
+        W = Math.max(1, window.innerWidth);
+        H = Math.max(1, window.innerHeight);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        fxCanvas.width = Math.floor(W * dpr);
+        fxCanvas.height = Math.floor(H * dpr);
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (threeReady && threeRenderer && threeCamera) {
+          threeCamera.aspect = W / H;
+          threeCamera.updateProjectionMatrix();
+          threeRenderer.setSize(W, H);
+        }
+        initFallbackStars();
+        if (!isScratchRevealed && scratchPercent < 0.05) {
+          setupScratchFoil();
+        }
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        pointerX = (e.clientX / Math.max(1, W) - 0.5) * 2;
+        pointerY = (e.clientY / Math.max(1, H) - 0.5) * 2;
+      }, { passive: true });
+
+      /* ------------------------------------------------------------------
+       * 7. OPENING VAULT GATE: HOLD ATAU TAP SEGEL UNTUK MEMBUKA
+       * ------------------------------------------------------------------ */
+      const RING_CIRCUMFERENCE = 339.292;
+
+      function setSealRing(progress) {
+        const clamped = Math.max(0, Math.min(1, progress));
+        sealHoldProgress = clamped;
+        if (sealRing) {
+          sealRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - clamped));
+        }
+      }
+
+      function unlockVault() {
+        if (isUnlocked) return;
+        isUnlocked = true;
+        isHoldingSeal = false;
+        if (sealHoldRaf) cancelAnimationFrame(sealHoldRaf);
+        setSealRing(1);
+
+        const rect = sealBtn.getBoundingClientRect();
+        spawnGoldSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+
+        vaultGate.classList.add('is-opening');
+        AudioEngine.play();
+        launchOpeningPyroSalute();
+
+        setTimeout(() => {
+          body.classList.remove('overflow-hidden');
+          topNav.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+          atelierMain.classList.remove('opacity-0', 'pointer-events-none');
+          atelierMain.classList.add('opacity-100');
+          launchPaperLantern('', W * 0.24);
+          setTimeout(() => launchPaperLantern('', W * 0.76), 900);
+          scheduleAutoPyro(2600);
+          setupScratchFoil();
+        }, 580);
+
+        setTimeout(() => {
+          if (isUnlocked) vaultGate.classList.add('is-gone');
+        }, 1400);
+      }
+
+      function replayOpeningGate() {
+        isUnlocked = false;
+        isHoldingSeal = false;
+        clearTimeout(autoPyroTimer);
+        clearInterval(finaleInterval);
+        finaleInterval = null;
+        setSealRing(0);
+        sealHint.textContent = 'Tap or Hold Seal to Enter';
+        vaultGate.classList.remove('is-opening', 'is-gone');
+        topNav.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+        atelierMain.classList.remove('opacity-100');
+        atelierMain.classList.add('opacity-0', 'pointer-events-none');
+        body.classList.add('overflow-hidden');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      let holdStartTime = 0;
+      function animateSealFill(durationMs) {
+        if (sealHoldRaf) cancelAnimationFrame(sealHoldRaf);
+        const startVal = sealHoldProgress;
+        const startTime = performance.now();
+        function step(now) {
+          if (isUnlocked) return;
+          const t = Math.min(1, (now - startTime) / durationMs);
+          setSealRing(startVal + (1 - startVal) * t);
+          if (t < 1) {
+            sealHoldRaf = requestAnimationFrame(step);
+          } else {
+            unlockVault();
+          }
+        }
+        sealHoldRaf = requestAnimationFrame(step);
+      }
+
+      sealBtn.addEventListener('pointerdown', (e) => {
+        if (isUnlocked) return;
+        e.preventDefault();
+        AudioEngine.initCtx();
+        isHoldingSeal = true;
+        holdStartTime = performance.now();
+        sealBtn.classList.add('is-holding');
+        sealHint.textContent = 'Opening vault...';
+        animateSealFill(620);
+      });
+
+      function onSealRelease() {
+        if (!isHoldingSeal || isUnlocked) return;
+        isHoldingSeal = false;
+        sealBtn.classList.remove('is-holding');
+        // Baik di-hold maupun sekadar tap singkat langsung melengkapi cincin & terbuka mulus!
+        if (performance.now() - holdStartTime < 580) {
+          animateSealFill(260);
+        }
+      }
+
+      sealBtn.addEventListener('pointerup', onSealRelease);
+      sealBtn.addEventListener('pointercancel', onSealRelease);
+      sealBtn.addEventListener('click', (e) => {
+        if (!isUnlocked && sealHoldProgress < 0.99) {
+          e.preventDefault();
+          animateSealFill(240);
+        }
+      });
+
+      document.getElementById('replay-gate-btn').addEventListener('click', replayOpeningGate);
+
+      /* ------------------------------------------------------------------
+       * 8. LIVE COUNTDOWN KE 2027-01-01 00:00:00 WIB
+       * ------------------------------------------------------------------ */
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+      const targetTs = new Date(CONFIG.targetDateISO).getTime();
+
+      function pad2(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const diff = targetTs - Date.now();
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMins.textContent = '00';
+          cdSecs.textContent = '00';
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        cdDays.textContent = pad2(days);
+        cdHours.textContent = pad2(hours);
+        cdMins.textContent = pad2(mins);
+        cdSecs.textContent = pad2(secs);
+      }
+
+      /* ------------------------------------------------------------------
+       * 9. 3D GALLERY DECK STACK (6 FOTO) & LIGHTBOX MUSEUM
+       * ------------------------------------------------------------------ */
+      const galleryDeck = document.getElementById('gallery-deck');
+      const deckCounter = document.getElementById('deck-counter');
+      const deckCaption = document.getElementById('deck-caption');
+      const deckDots = document.getElementById('deck-dots');
+      const deckPrevBtn = document.getElementById('deck-prev-btn');
+      const deckNextBtn = document.getElementById('deck-next-btn');
+
+      let activeDeckIdx = 0;
+      const deckCardEls = [];
+      const deckDotEls = [];
+
+      function buildGalleryDeck() {
+        galleryDeck.innerHTML = '';
+        deckDots.innerHTML = '';
+        deckCardEls.length = 0;
+        deckDotEls.length = 0;
+
+        CONFIG.photos.forEach((photo, idx) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'deck-card focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)]';
+          card.setAttribute('aria-label', `Foto ${idx + 1}: ${photo.caption}`);
+
+          const img = document.createElement('img');
+          img.src = photo.src;
+          img.alt = photo.caption;
+          img.className = 'w-full h-full object-cover object-center';
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = photo.fallback;
+          };
+          card.appendChild(img);
+
+          const shade = document.createElement('div');
+          shade.className = 'absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 to-transparent pointer-events-none';
+          card.appendChild(shade);
+
+          card.addEventListener('click', () => {
+            if (idx === activeDeckIdx) {
+              openLightbox(idx);
+            } else {
+              activeDeckIdx = idx;
+              renderGalleryDeck();
+            }
+          });
+
+          galleryDeck.appendChild(card);
+          deckCardEls.push(card);
+
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Pilih foto ${idx + 1}`);
+          dot.className = 'h-1.5 rounded-full transition-all duration-300 bg-[var(--border-subtle)] w-2';
+          dot.addEventListener('click', () => {
+            activeDeckIdx = idx;
+            renderGalleryDeck();
+          });
+          deckDots.appendChild(dot);
+          deckDotEls.push(dot);
+        });
+
+        renderGalleryDeck();
+      }
+
+      function renderGalleryDeck() {
+        const total = CONFIG.photos.length;
+        deckCardEls.forEach((card, idx) => {
+          let offset = (idx - activeDeckIdx + total) % total;
+          if (offset > Math.floor(total / 2)) offset -= total;
+
+          const abs = Math.abs(offset);
+          if (offset === 0) {
+            card.style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
+            card.style.opacity = '1';
+            card.style.zIndex = '20';
+          } else if (abs <= 2) {
+            const dir = offset > 0 ? 1 : -1;
+            const tx = dir * (abs === 1 ? 26 : 48);
+            const ty = abs * 10;
+            const rot = dir * (abs === 1 ? 4.5 : 8);
+            const scale = 1 - abs * 0.08;
+            card.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale}) rotate(${rot}deg)`;
+            card.style.opacity = String(abs === 1 ? 0.72 : 0.35);
+            card.style.zIndex = String(15 - abs);
+          } else {
+            card.style.transform = 'translate3d(0, 24px, 0) scale(0.76)';
+            card.style.opacity = '0';
+            card.style.zIndex = '1';
+          }
+        });
+
+        deckDotEls.forEach((dot, idx) => {
+          const active = idx === activeDeckIdx;
+          dot.style.width = active ? '22px' : '7px';
+          dot.style.backgroundColor = active ? 'var(--gold)' : 'var(--border-subtle)';
+        });
+
+        deckCounter.textContent = `${pad2(activeDeckIdx + 1)} / ${pad2(total)}`;
+        deckCaption.textContent = CONFIG.photos[activeDeckIdx].caption;
+      }
+
+      function shiftDeck(delta) {
+        activeDeckIdx = (activeDeckIdx + delta + CONFIG.photos.length) % CONFIG.photos.length;
+        renderGalleryDeck();
+      }
+
+      deckPrevBtn.addEventListener('click', () => shiftDeck(-1));
+      deckNextBtn.addEventListener('click', () => shiftDeck(1));
+
+      let deckTouchStartX = 0;
+      galleryDeck.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) deckTouchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      galleryDeck.addEventListener('touchend', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          const dx = e.changedTouches[0].screenX - deckTouchStartX;
+          if (Math.abs(dx) > 42) shiftDeck(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      // Lightbox museum
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+      let lightboxIdx = 0;
+
+      function renderLightbox() {
+        const photo = CONFIG.photos[lightboxIdx];
+        if (!photo) return;
+        lightboxImg.style.opacity = '0';
+        setTimeout(() => {
+          lightboxImg.onerror = function () {
+            this.onerror = null;
+            this.src = photo.fallback;
+          };
+          lightboxImg.src = photo.src;
+          lightboxImg.alt = photo.caption;
+          lightboxCaption.textContent = photo.caption;
+          lightboxCounter.textContent = `${pad2(lightboxIdx + 1)} / ${pad2(CONFIG.photos.length)}`;
+          lightboxImg.style.opacity = '1';
+        }, 120);
+      }
+
+      function openLightbox(idx) {
+        lightboxIdx = idx;
+        renderLightbox();
+        lightbox.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+        body.classList.add('overflow-hidden');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+        if (isUnlocked) body.classList.remove('overflow-hidden');
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightboxIdx = (lightboxIdx - 1 + CONFIG.photos.length) % CONFIG.photos.length;
+        renderLightbox();
+      });
+      lightboxNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightboxIdx = (lightboxIdx + 1) % CONFIG.photos.length;
+        renderLightbox();
+      });
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('invisible')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') {
+          lightboxIdx = (lightboxIdx + 1) % CONFIG.photos.length;
+          renderLightbox();
+        }
+        if (e.key === 'ArrowLeft') {
+          lightboxIdx = (lightboxIdx - 1 + CONFIG.photos.length) % CONFIG.photos.length;
+          renderLightbox();
+        }
+      });
+
+      /* ------------------------------------------------------------------
+       * 10. KARTU GOSOK GOLD-FOIL (INTERAKTIF MOUSE & TOUCH)
+       * ------------------------------------------------------------------ */
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const scratchCtx = scratchCanvas.getContext('2d');
+      const scratchRevealBtn = document.getElementById('scratch-reveal-btn');
+      const scratchResetBtn = document.getElementById('scratch-reset-btn');
+      let isScratching = false;
+      let isScratchRevealed = false;
+      let scratchPercent = 0;
+
+      function setupScratchFoil() {
+        const rect = scratchCanvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const sDpr = Math.min(window.devicePixelRatio || 1, 2);
+        scratchCanvas.width = Math.floor(rect.width * sDpr);
+        scratchCanvas.height = Math.floor(rect.height * sDpr);
+        scratchCtx.setTransform(sDpr, 0, 0, sDpr, 0, 0);
+
+        isScratchRevealed = false;
+        scratchPercent = 0;
+        scratchCanvas.classList.remove('is-revealed');
+
+        // Tekstur metalik gold-foil brushed luxury
+        scratchCtx.globalCompositeOperation = 'source-over';
+        const grad = scratchCtx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, '#B9924A');
+        grad.addColorStop(0.28, '#F2DCAA');
+        grad.addColorStop(0.55, '#CFA85D');
+        grad.addColorStop(0.82, '#EED69C');
+        grad.addColorStop(1, '#9E772E');
+        scratchCtx.fillStyle = grad;
+        scratchCtx.fillRect(0, 0, rect.width, rect.height);
+
+        // Garis brushed halus
+        scratchCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        scratchCtx.lineWidth = 1;
+        for (let y = 0; y < rect.height; y += 6) {
+          scratchCtx.beginPath();
+          scratchCtx.moveTo(0, y);
+          scratchCtx.lineTo(rect.width, y + (Math.random() - 0.5) * 3);
+          scratchCtx.stroke();
+        }
+
+        // Bingkai mikro & petunjuk gosok
+        scratchCtx.strokeStyle = 'rgba(54, 38, 14, 0.28)';
+        scratchCtx.strokeRect(12, 12, rect.width - 24, rect.height - 24);
+        scratchCtx.fillStyle = 'rgba(42, 30, 12, 0.72)';
+        scratchCtx.font = '500 11px "Cinzel", Georgia, serif';
+        scratchCtx.textAlign = 'center';
+        scratchCtx.textBaseline = 'middle';
+        scratchCtx.fillText('SCRATCH GOLD LEAF TO REVEAL', rect.width / 2, rect.height / 2);
+      }
+
+      function scratchAt(clientX, clientY) {
+        if (isScratchRevealed) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        scratchCtx.globalCompositeOperation = 'destination-out';
+        scratchCtx.beginPath();
+        scratchCtx.arc(x, y, 26, 0, Math.PI * 2);
+        scratchCtx.fill();
+      }
+
+      function checkScratchProgress() {
+        if (isScratchRevealed) return;
+        try {
+          const pixels = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+          let cleared = 0;
+          const total = pixels.length / 4;
+          for (let i = 3; i < pixels.length; i += 32) {
+            if (pixels[i] < 128) cleared += 8;
+          }
+          scratchPercent = cleared / total;
+          if (scratchPercent > 0.42) revealScratchCard();
+        } catch (_) {}
+      }
+
+      function revealScratchCard() {
+        if (isScratchRevealed) return;
+        isScratchRevealed = true;
+        scratchCanvas.classList.add('is-revealed');
+        const rect = scratchCanvas.getBoundingClientRect();
+        spawnGoldSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+        AudioEngine.playChime(659.25, 0.06, 1.8);
+      }
+
+      scratchCanvas.addEventListener('pointerdown', (e) => {
+        if (isScratchRevealed) return;
+        isScratching = true;
+        try { scratchCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        scratchAt(e.clientX, e.clientY);
+      });
+      scratchCanvas.addEventListener('pointermove', (e) => {
+        if (!isScratching || isScratchRevealed) return;
+        scratchAt(e.clientX, e.clientY);
+      });
+      scratchCanvas.addEventListener('pointerup', () => {
+        if (!isScratching) return;
+        isScratching = false;
+        checkScratchProgress();
+      });
+      scratchCanvas.addEventListener('pointercancel', () => {
+        isScratching = false;
+      });
+      scratchRevealBtn.addEventListener('click', revealScratchCard);
+      scratchResetBtn.addEventListener('click', setupScratchFoil);
+
+      /* ------------------------------------------------------------------
+       * 11. REVEAL SCROLL, FOLIO LINES, & COPY LETTER (iFrame-safe)
+       * ------------------------------------------------------------------ */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      const letterSection = document.getElementById('letter');
+      const folioObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              letterSection.querySelectorAll('.folio-line').forEach((line, idx) => {
+                setTimeout(() => line.classList.add('is-visible'), idx * 170);
+              });
+              folioObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+      if (letterSection) folioObserver.observe(letterSection);
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY || window.pageYOffset;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (scrollProgress) {
+          scrollProgress.style.width = `${Math.max(0, Math.min(100, (y / max) * 100))}%`;
+        }
+      }, { passive: true });
+
+      document.getElementById('copy-letter-btn').addEventListener('click', () => {
+        const fullText = [
+          CONFIG.letterSalutation,
+          '',
+          ...CONFIG.letterParagraphs,
+          '',
+          CONFIG.letterSignature
+        ].join('\n');
+
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = fullText;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Surat berhasil disalin ke clipboard.');
+        } catch (_) {
+          showToast('Tidak dapat menyalin otomatis pada browser ini.');
+        }
+      });
+
+      /* ------------------------------------------------------------------
+       * 12. SKY LANTERNS, ARSIP HARAPAN, & KONTROL PYROTECHNICS
+       * ------------------------------------------------------------------ */
+      const lanternForm = document.getElementById('lantern-form');
+      const lanternInput = document.getElementById('lantern-input');
+      const extraLanternBtn = document.getElementById('extra-lantern-btn');
+      const lanternArchiveWrap = document.getElementById('lantern-archive-wrap');
+      const lanternArchiveList = document.getElementById('lantern-archive-list');
+      const clearLanternsBtn = document.getElementById('clear-lanterns-btn');
+
+      function loadLanterns() {
+        try {
+          const parsed = JSON.parse(window.localStorage.getItem(LANTERN_STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveLanterns(list) {
+        try {
+          window.localStorage.setItem(LANTERN_STORAGE_KEY, JSON.stringify(list.slice(0, 6)));
+        } catch (_) {}
+      }
+
+      function renderLanternArchive() {
+        const list = loadLanterns();
+        lanternArchiveList.innerHTML = '';
+        if (list.length === 0) {
+          lanternArchiveWrap.classList.add('hidden');
+          return;
+        }
+        list.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = `“${item}”`;
+          lanternArchiveList.appendChild(li);
+        });
+        lanternArchiveWrap.classList.remove('hidden');
+      }
+
+      clearLanternsBtn.addEventListener('click', () => {
+        saveLanterns([]);
+        renderLanternArchive();
+        showToast('Arsip harapan telah dibersihkan.');
+      });
+
+      lanternForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = lanternInput.value.trim();
+        if (!text) {
+          showToast('Tulis satu harapan singkat terlebih dahulu.');
+          lanternInput.focus();
+          return;
+        }
+        AudioEngine.initCtx();
+        launchPaperLantern(text, W * 0.5);
+        spawnGoldSparks(W * 0.5, H * 0.72, 24);
+        launchPyroShell(W * 0.5, H * 0.25, {
+          type: 'brocade',
+          paletteIdx: 0,
+          power: 1.22,
+          flightFrames: 42
+        });
+        AudioEngine.playChime(783.99, 0.06, 1.9);
+
+        saveLanterns([text, ...loadLanterns()]);
+        renderLanternArchive();
+        lanternInput.value = '';
+        showToast('Lampion & mahkota kembang api sudah mengudara.');
+      });
+
+      extraLanternBtn.addEventListener('click', () => {
+        AudioEngine.initCtx();
+        AudioEngine.playChime(659.25, 0.05, 1.4);
+        launchPaperLantern('', W * 0.25);
+        setTimeout(() => launchPaperLantern('', W * 0.52), 260);
+        setTimeout(() => launchPaperLantern('', W * 0.76), 540);
+        launchPyroShell(W * 0.5, H * 0.24, { type: 'saturn', paletteIdx: 0, secondaryIdx: 2, power: 1.12, flightFrames: 42 });
+      });
+
+      const navSalvoBtn = document.getElementById('nav-salvo-btn');
+      const heroSalvoBtn = document.getElementById('hero-salvo-btn');
+      const heroAutoBtn = document.getElementById('hero-auto-btn');
+      const heroAutoDot = document.getElementById('hero-auto-dot');
+      const heroAutoLabel = document.getElementById('hero-auto-label');
+
+      if (navSalvoBtn) navSalvoBtn.addEventListener('click', () => firePyroPreset('brocade'));
+      if (heroSalvoBtn) heroSalvoBtn.addEventListener('click', () => firePyroPreset('finale'));
+      if (heroAutoBtn) {
+        heroAutoBtn.addEventListener('click', () => {
+          autoPyroEnabled = !autoPyroEnabled;
+          heroAutoBtn.setAttribute('aria-pressed', String(autoPyroEnabled));
+          heroAutoDot.style.opacity = autoPyroEnabled ? '1' : '0.28';
+          heroAutoLabel.textContent = autoPyroEnabled ? 'Auto Show' : 'Auto Off';
+          if (autoPyroEnabled) {
+            scheduleAutoPyro(500);
+            showToast('Kembang api otomatis diaktifkan.');
+          } else {
+            clearTimeout(autoPyroTimer);
+            showToast('Mode tenang: tap langit untuk menembak manual.');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-pyro-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-pyro-preset') || 'brocade';
+          btn.classList.add('is-firing');
+          setTimeout(() => btn.classList.remove('is-firing'), 420);
+          firePyroPreset(preset);
+        });
+      });
+
+      // Tap / klik area langit terbuka mana saja untuk meluncurkan kembang api bertarget
+      document.addEventListener('pointerdown', (e) => {
+        if (!isUnlocked || !lightbox.classList.contains('invisible')) return;
+        const t = e.target;
+        if (
+          t &&
+          typeof t.closest === 'function' &&
+          t.closest('button, a, input, textarea, label, form, header, #vault-gate, #lightbox, #gallery-deck, #scratch-canvas, .atelier-glass, .atelier-folio, .atelier-pill')
+        ) {
+          return;
+        }
+        AudioEngine.initCtx();
+        const aimY = Math.max(H * 0.1, Math.min(H * 0.72, e.clientY));
+        launchPyroShell(e.clientX, aimY, {
+          power: 0.94 + Math.random() * 0.32,
+          flightFrames: 34 + Math.random() * 10
+        });
+      });
+
+      /* ------------------------------------------------------------------
+       * 13. STARTUP PADA WINDOW LOAD
+       * ------------------------------------------------------------------ */
+      let hasBooted = false;
+      function bootAtelier() {
+        if (hasBooted) return;
+        hasBooted = true;
+        hydrateConfigContent();
+        buildGalleryDeck();
+        renderLanternArchive();
+        initThreeScene();
+        applyTheme('noir');
+        handleResize();
+        setupScratchFoil();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        window.requestAnimationFrame(animateVisuals);
+      }
+
+      window.addEventListener('resize', handleResize);
+
+      if (document.readyState === 'complete') {
+        bootAtelier();
+      } else {
+        window.addEventListener('load', bootAtelier);
+      }
+    })();
+  </script>
+</body>
+</html>
