@@ -267,6 +267,12 @@
                   0 0 36px rgba(223, 194, 134, 0.48);
     }
 
+    /* State perayaan saat countdown mencapai 00:00:00 */
+    #countdown-pill.is-arrived {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold-hairline), 0 0 34px rgba(223, 194, 134, 0.28);
+    }
+
     /* ======================================================================
        SCROLL CUE, REVEAL, & PYRO PRESET BUTTONS
        ====================================================================== */
@@ -492,7 +498,7 @@
     id="soft-toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[140] max-w-[90vw] px-5 py-3 rounded-full atelier-pill shadow-[0_18px_45px_rgba(0,0,0,0.35)] text-[11px] tracking-[0.08em] text-ink text-center opacity-0 translate-y-4 pointer-events-none transition-all duration-400"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[140] max-w-[90vw] px-5 py-3 rounded-full atelier-pill shadow-[0_18px_45px_rgba(0,0,0,0.35)] text-[11px] tracking-[0.08em] text-ink text-center opacity-0 translate-y-4 pointer-events-none transition-all duration-[400ms]"
   ></div>
 
   <!-- ======================================================================
@@ -569,7 +575,7 @@
        ====================================================================== -->
   <header
     id="top-nav"
-    class="fixed top-0 inset-x-0 z-50 opacity-0 -translate-y-2 pointer-events-none transition-all duration-900"
+    class="fixed top-0 inset-x-0 z-50 opacity-0 -translate-y-2 pointer-events-none transition-all duration-[900ms]"
   >
     <div class="w-full h-[1.5px] bg-[var(--border-subtle)]">
       <div id="scroll-progress" class="h-full w-0 bg-[var(--gold)] transition-[width] duration-75"></div>
@@ -658,8 +664,8 @@
         </p>
 
         <!-- Live Countdown Pill -->
-        <div class="mt-8 sm:mt-10 flex justify-center">
-          <div id="countdown-pill" class="atelier-glass inline-flex items-center gap-4 sm:gap-7 px-6 sm:px-8 py-4 rounded-2xl">
+        <div class="mt-8 sm:mt-10 flex flex-col items-center">
+          <div id="countdown-pill" class="atelier-glass inline-flex items-center gap-4 sm:gap-7 px-6 sm:px-8 py-4 rounded-2xl transition-shadow duration-700">
             <div class="flex flex-col items-center min-w-[38px]">
               <span id="cd-days" class="font-display text-lg sm:text-2xl text-ink leading-none tabular-nums">00</span>
               <span class="mt-1.5 text-[8.5px] uppercase tracking-[0.22em] text-ink-muted">Days</span>
@@ -680,6 +686,9 @@
               <span class="mt-1.5 text-[8.5px] uppercase tracking-[0.22em] text-ink-muted">Sec</span>
             </div>
           </div>
+          <p id="countdown-celebration" class="hidden mt-4 font-display text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-gold">
+            ✦ Welcome 2027 · Midnight Has Arrived ✦
+          </p>
         </div>
 
         <!-- Kontrol Koreografi Kembang Api Hero -->
@@ -765,6 +774,7 @@
               <p id="track-artist" class="mt-2 text-xs sm:text-sm font-light text-ink-soft">
                 Olivia Rodrigo · Or add lagu.mp3
               </p>
+              <p id="audio-source-status" class="mt-1.5 font-display text-[9px] uppercase tracking-[0.24em] text-ink-muted"></p>
             </div>
 
             <!-- Equalizer mini bars -->
@@ -1149,6 +1159,7 @@
         heroSubtitle:
           'Malam ambang tahun yang Shanay sulap untuk Ziggi Zagga Fams, dengan langit yang mekar oleh kembang api.. musik yang mengalun pelan.. dan lampion-lampion yang membawa harapan menuju tahun yang baru.',
         targetDateISO: '2027-01-01T00:00:00+07:00',
+        countdownArrivedText: '✦ Welcome 2027 · Midnight Has Arrived ✦',
         trackTitle: 'honeybee',
         trackArtist: 'Olivia Rodrigo · Or add lagu.mp3',
         secretNote:
@@ -1247,6 +1258,7 @@
       const eqBars = document.getElementById('eq-bars');
       const turntablePlayBtn = document.getElementById('turntable-play-btn');
       const turntablePlayLabel = document.getElementById('turntable-play-label');
+      const audioSourceStatus = document.getElementById('audio-source-status');
 
       let currentTheme = 'noir';
       let isUnlocked = false;
@@ -1272,6 +1284,9 @@
         document.getElementById('letter-date').textContent = CONFIG.letterDate;
         document.getElementById('letter-salutation').textContent = CONFIG.letterSalutation;
         document.getElementById('letter-signature').textContent = CONFIG.letterSignature;
+        if (countdownCelebration && CONFIG.countdownArrivedText) {
+          countdownCelebration.textContent = CONFIG.countdownArrivedText;
+        }
 
         const paraWrap = document.getElementById('letter-paragraphs');
         paraWrap.innerHTML = '';
@@ -1308,6 +1323,24 @@
         turntablePlayLabel.textContent = playing ? 'Pause Vinyl' : 'Play Vinyl';
       }
 
+      function updateAudioSourceStatus() {
+        if (!audioSourceStatus) return;
+        if (!AudioEngine.playing) {
+          audioSourceStatus.textContent = AudioEngine.mp3Unavailable
+            ? `Built-in ${AudioEngine.synthMode === 'musicbox' ? 'Music Box' : 'Warm Pad'} Synth Ready`
+            : '';
+          return;
+        }
+        if (AudioEngine.usingLocalMp3) {
+          audioSourceStatus.textContent = 'Source · Local lagu.mp3';
+        } else {
+          const modeLabel = AudioEngine.synthMode === 'musicbox' ? 'Music Box' : 'Warm Pad';
+          audioSourceStatus.textContent = AudioEngine.mp3Unavailable
+            ? `Fallback · Built-in ${modeLabel} Synth`
+            : `Audio · Built-in ${modeLabel} Synth`;
+        }
+      }
+
       const AudioEngine = {
         ctx: null,
         master: null,
@@ -1316,6 +1349,8 @@
         playing: false,
         sfxEnabled: true,
         usingLocalMp3: false,
+        mp3Unavailable: false,
+        playToken: 0,
         synthMode: 'musicbox',
         stepTimer: null,
         stepIdx: 0,
@@ -1556,31 +1591,57 @@
           if (this.playing) return;
           this.playing = true;
           this.sfxEnabled = true;
+          const reqToken = ++this.playToken;
 
-          // Coba putar lagu.mp3 lokal; bila tidak tersedia langsung aktifkan synth bawaan
-          try {
-            if (bgAudio && bgAudio.getAttribute('src')) {
+          // Coba putar lagu.mp3 lokal hanya bila sumber masih valid & belum gagal (404/error)
+          const canTryMp3 = Boolean(
+            bgAudio &&
+            bgAudio.getAttribute('src') &&
+            !this.mp3Unavailable &&
+            !bgAudio.error &&
+            bgAudio.networkState !== 3
+          );
+
+          if (canTryMp3) {
+            try {
               bgAudio.volume = 0.55;
               const p = bgAudio.play();
               if (p !== undefined) await p;
+              // Guard: batalkan bila user sudah menekan Pause/toggle selama play() pending
+              if (reqToken !== this.playToken || !this.playing) {
+                try { bgAudio.pause(); } catch (_) {}
+                return;
+              }
               this.usingLocalMp3 = true;
               syncAudioUI(true);
+              updateAudioSourceStatus();
               return;
+            } catch (err) {
+              if (reqToken !== this.playToken || !this.playing) return;
+              this.usingLocalMp3 = false;
+              const errName = err && err.name ? err.name : '';
+              // Tandai tidak tersedia jika gagal muat/format, bukan karena blokir autoplay/pause
+              if (errName !== 'NotAllowedError' && errName !== 'AbortError') {
+                this.mp3Unavailable = true;
+              }
             }
-          } catch (_) {
-            this.usingLocalMp3 = false;
           }
 
+          if (reqToken !== this.playToken || !this.playing) return;
+          this.usingLocalMp3 = false;
           this.startSynthLoop();
           syncAudioUI(true);
+          updateAudioSourceStatus();
         },
 
         pause() {
+          this.playToken += 1;
           this.playing = false;
           this.sfxEnabled = false;
-          try { bgAudio.pause(); } catch (_) {}
+          try { if (bgAudio) bgAudio.pause(); } catch (_) {}
           this.stopSynthLoop();
           syncAudioUI(false);
+          updateAudioSourceStatus();
         },
 
         toggle() {
@@ -1588,6 +1649,18 @@
           else this.play();
         }
       };
+
+      if (bgAudio) {
+        bgAudio.addEventListener('error', () => {
+          AudioEngine.mp3Unavailable = true;
+          AudioEngine.usingLocalMp3 = false;
+          if (AudioEngine.playing) {
+            AudioEngine.startSynthLoop();
+            syncAudioUI(true);
+          }
+          updateAudioSourceStatus();
+        });
+      }
 
       navAudioBtn.addEventListener('click', () => AudioEngine.toggle());
       turntablePlayBtn.addEventListener('click', () => AudioEngine.toggle());
@@ -1605,6 +1678,7 @@
           if (AudioEngine.playing && !AudioEngine.usingLocalMp3) {
             AudioEngine.startSynthLoop();
           }
+          updateAudioSourceStatus();
           showToast(mode === 'musicbox' ? 'Mode audio: Music Box.' : 'Mode audio: Warm Pad.');
         });
       });
@@ -1990,7 +2064,7 @@
             drag: drag - Math.random() * 0.006,
             life: 0, maxLife: maxLifeBase + Math.random() * 44,
             size: (isHeavy ? 1.85 : 1.75) + Math.random() * 1.0,
-            colors: isHeavy ? getPyroPalette(0).colors : primary,
+            colors: primary,
             swapColors: isGhost ? secondary : null,
             trail: [], maxTrail,
             glitter: isHeavy || Math.random() > 0.45,
@@ -2000,7 +2074,7 @@
 
         if (isPistil || type === 'brocade') {
           const innerCount = W < 640 ? 28 : 42;
-          const innerPal = type === 'brocade' ? getPyroPalette(1).colors : secondary;
+          const innerPal = secondary;
           for (let i = 0; i < innerCount; i++) {
             const a = (Math.PI * 2 * i) / innerCount + Math.random() * 0.12;
             const spd = (1.75 + Math.random() * 0.85) * scale;
@@ -2405,9 +2479,7 @@
           threeRenderer.setSize(W, H);
         }
         initFallbackStars();
-        if (!isScratchRevealed && scratchPercent < 0.05) {
-          setupScratchFoil();
-        }
+        resizeScratchCanvasIfNeeded();
       }
 
       window.addEventListener('pointermove', (e) => {
@@ -2440,7 +2512,12 @@
 
         vaultGate.classList.add('is-opening');
         AudioEngine.play();
-        launchOpeningPyroSalute();
+        if (pendingMidnightFinale) {
+          pendingMidnightFinale = false;
+          startGrandFinale();
+        } else {
+          launchOpeningPyroSalute();
+        }
 
         setTimeout(() => {
           body.classList.remove('overflow-hidden');
@@ -2450,7 +2527,10 @@
           launchPaperLantern('', W * 0.24);
           setTimeout(() => launchPaperLantern('', W * 0.76), 900);
           scheduleAutoPyro(2600);
-          setupScratchFoil();
+          if (!isScratchRevealed && !hasScratchedAny) {
+            if (!scratchInitialized) setupScratchFoil();
+            else resizeScratchCanvasIfNeeded();
+          }
         }, 580);
 
         setTimeout(() => {
@@ -2527,11 +2607,34 @@
       /* ------------------------------------------------------------------
        * 8. LIVE COUNTDOWN KE 2027-01-01 00:00:00 WIB
        * ------------------------------------------------------------------ */
+      const countdownPill = document.getElementById('countdown-pill');
+      const countdownCelebration = document.getElementById('countdown-celebration');
       const cdDays = document.getElementById('cd-days');
       const cdHours = document.getElementById('cd-hours');
       const cdMins = document.getElementById('cd-mins');
       const cdSecs = document.getElementById('cd-secs');
       const targetTs = new Date(CONFIG.targetDateISO).getTime();
+      let countdownInterval = null;
+      let hasCelebratedMidnight = false;
+      let pendingMidnightFinale = false;
+
+      function triggerMidnightCelebration() {
+        if (hasCelebratedMidnight) return;
+        hasCelebratedMidnight = true;
+        if (countdownPill) countdownPill.classList.add('is-arrived');
+        if (countdownCelebration) countdownCelebration.classList.remove('hidden');
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        if (isUnlocked) {
+          startGrandFinale();
+          launchPaperLantern('', W * 0.28);
+          setTimeout(() => launchPaperLantern('', W * 0.72), 450);
+        } else {
+          pendingMidnightFinale = true;
+        }
+      }
 
       function pad2(n) {
         return String(Math.max(0, Math.floor(n))).padStart(2, '0');
@@ -2544,6 +2647,7 @@
           cdHours.textContent = '00';
           cdMins.textContent = '00';
           cdSecs.textContent = '00';
+          triggerMidnightCelebration();
           return;
         }
         const days = Math.floor(diff / 86400000);
@@ -2749,12 +2853,52 @@
        * 10. KARTU GOSOK GOLD-FOIL (INTERAKTIF MOUSE & TOUCH)
        * ------------------------------------------------------------------ */
       const scratchCanvas = document.getElementById('scratch-canvas');
-      const scratchCtx = scratchCanvas.getContext('2d');
+      const scratchCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
       const scratchRevealBtn = document.getElementById('scratch-reveal-btn');
       const scratchResetBtn = document.getElementById('scratch-reset-btn');
       let isScratching = false;
       let isScratchRevealed = false;
       let scratchPercent = 0;
+      let hasScratchedAny = false;
+      let scratchInitialized = false;
+      let lastScratchW = 0;
+      let lastScratchH = 0;
+      let lastScratchPt = null;
+      let lastScratchCheckTs = 0;
+
+      function resizeScratchCanvasIfNeeded() {
+        if (isScratchRevealed) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        if (!scratchInitialized) {
+          setupScratchFoil();
+          return;
+        }
+        // Abaikan jitter kecil tinggi viewport (address bar browser mobile naik-turun)
+        if (Math.abs(rect.width - lastScratchW) < 4 && Math.abs(rect.height - lastScratchH) < 4) {
+          return;
+        }
+        if (!hasScratchedAny && scratchPercent < 0.05) {
+          setupScratchFoil();
+          return;
+        }
+        // Pertahankan progres gosokan saat orientasi/ukuran kontainer benar-benar berubah
+        try {
+          const snapshot = document.createElement('canvas');
+          snapshot.width = scratchCanvas.width;
+          snapshot.height = scratchCanvas.height;
+          snapshot.getContext('2d').drawImage(scratchCanvas, 0, 0);
+
+          const sDpr = Math.min(window.devicePixelRatio || 1, 2);
+          scratchCanvas.width = Math.floor(rect.width * sDpr);
+          scratchCanvas.height = Math.floor(rect.height * sDpr);
+          scratchCtx.setTransform(sDpr, 0, 0, sDpr, 0, 0);
+          scratchCtx.globalCompositeOperation = 'source-over';
+          scratchCtx.drawImage(snapshot, 0, 0, rect.width, rect.height);
+          lastScratchW = rect.width;
+          lastScratchH = rect.height;
+        } catch (_) {}
+      }
 
       function setupScratchFoil() {
         const rect = scratchCanvas.getBoundingClientRect();
@@ -2764,6 +2908,12 @@
         scratchCanvas.height = Math.floor(rect.height * sDpr);
         scratchCtx.setTransform(sDpr, 0, 0, sDpr, 0, 0);
 
+        lastScratchW = rect.width;
+        lastScratchH = rect.height;
+        scratchInitialized = true;
+        hasScratchedAny = false;
+        lastScratchPt = null;
+        lastScratchCheckTs = 0;
         isScratchRevealed = false;
         scratchPercent = 0;
         scratchCanvas.classList.remove('is-revealed');
@@ -2799,27 +2949,40 @@
         scratchCtx.fillText('SCRATCH GOLD LEAF TO REVEAL', rect.width / 2, rect.height / 2);
       }
 
-      function scratchAt(clientX, clientY) {
+      function scratchAt(clientX, clientY, isStart = false) {
         if (isScratchRevealed) return;
         const rect = scratchCanvas.getBoundingClientRect();
         const x = clientX - rect.left;
         const y = clientY - rect.top;
         scratchCtx.globalCompositeOperation = 'destination-out';
-        scratchCtx.beginPath();
-        scratchCtx.arc(x, y, 26, 0, Math.PI * 2);
-        scratchCtx.fill();
+        if (isStart || !lastScratchPt) {
+          scratchCtx.beginPath();
+          scratchCtx.arc(x, y, 26, 0, Math.PI * 2);
+          scratchCtx.fill();
+        } else {
+          scratchCtx.lineWidth = 52;
+          scratchCtx.lineCap = 'round';
+          scratchCtx.lineJoin = 'round';
+          scratchCtx.beginPath();
+          scratchCtx.moveTo(lastScratchPt.x, lastScratchPt.y);
+          scratchCtx.lineTo(x, y);
+          scratchCtx.stroke();
+        }
+        lastScratchPt = { x, y };
+        hasScratchedAny = true;
       }
 
       function checkScratchProgress() {
-        if (isScratchRevealed) return;
+        if (isScratchRevealed || !scratchCanvas.width || !scratchCanvas.height) return;
         try {
           const pixels = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
           let cleared = 0;
-          const total = pixels.length / 4;
+          let sampled = 0;
           for (let i = 3; i < pixels.length; i += 32) {
-            if (pixels[i] < 128) cleared += 8;
+            sampled += 1;
+            if (pixels[i] < 128) cleared += 1;
           }
-          scratchPercent = cleared / total;
+          scratchPercent = sampled > 0 ? cleared / sampled : 0;
           if (scratchPercent > 0.42) revealScratchCard();
         } catch (_) {}
       }
@@ -2827,6 +2990,8 @@
       function revealScratchCard() {
         if (isScratchRevealed) return;
         isScratchRevealed = true;
+        isScratching = false;
+        lastScratchPt = null;
         scratchCanvas.classList.add('is-revealed');
         const rect = scratchCanvas.getBoundingClientRect();
         spawnGoldSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
@@ -2837,19 +3002,28 @@
         if (isScratchRevealed) return;
         isScratching = true;
         try { scratchCanvas.setPointerCapture(e.pointerId); } catch (_) {}
-        scratchAt(e.clientX, e.clientY);
+        scratchAt(e.clientX, e.clientY, true);
+        lastScratchCheckTs = performance.now();
+        checkScratchProgress();
       });
       scratchCanvas.addEventListener('pointermove', (e) => {
         if (!isScratching || isScratchRevealed) return;
-        scratchAt(e.clientX, e.clientY);
+        scratchAt(e.clientX, e.clientY, false);
+        const now = performance.now();
+        if (now - lastScratchCheckTs >= 110) {
+          lastScratchCheckTs = now;
+          checkScratchProgress();
+        }
       });
       scratchCanvas.addEventListener('pointerup', () => {
         if (!isScratching) return;
         isScratching = false;
+        lastScratchPt = null;
         checkScratchProgress();
       });
       scratchCanvas.addEventListener('pointercancel', () => {
         isScratching = false;
+        lastScratchPt = null;
       });
       scratchRevealBtn.addEventListener('click', revealScratchCard);
       scratchResetBtn.addEventListener('click', setupScratchFoil);
@@ -3064,9 +3238,11 @@
         initThreeScene();
         applyTheme('noir');
         handleResize();
-        setupScratchFoil();
+        if (!scratchInitialized) setupScratchFoil();
         updateCountdown();
-        setInterval(updateCountdown, 1000);
+        if (!hasCelebratedMidnight) {
+          countdownInterval = setInterval(updateCountdown, 1000);
+        }
         window.requestAnimationFrame(animateVisuals);
       }
 
